@@ -4,3 +4,6 @@ dist
 .env
 .env.*
 !.env.example
+
+# Credenciales SMTP del servidor PHP
+public/api/config.php

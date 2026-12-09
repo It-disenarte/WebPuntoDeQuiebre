@@ -13,7 +13,7 @@ interface Props {
 }
 const { title, description, noindex = false, marco = true, keywords = [], ogImage = "/og/og-default.png", ogType = "website", migas, jsonld = [] } = Astro.props;
 const base = (Astro.site?.href ?? site.url + "/").replace(/\/$/, "");
-const ruta = Astro.url.pathname.replace(/\/$/, "");
+const ruta = Astro.url.pathname.replace(/\/index\.html$/, "").replace(/\.html$/, "").replace(/\/$/, "");
 const canonical = base + (ruta || "/");
 const imagen = ogImage.startsWith("http") ? ogImage : base + ogImage;
 const ogTitulo = title.replace(/\s·\sPunto de Quiebre$/, "");

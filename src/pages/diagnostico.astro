@@ -79,7 +79,7 @@ const pasos = [
     btn.disabled = true; txt.textContent = "Enviando…";
     var f = form.elements;
     var datos = { nombre: f.nombre.value.trim(), correo: f.correo.value.trim(), whatsapp: f.whatsapp.value.trim(), negocio: f.negocio.value.trim(), reto: f.reto.value.trim(), privacidad: true, _honey: f._honey.value };
-    fetch("/api/diagnostico", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(datos) })
+    fetch("/api/diagnostico.php", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(datos) })
       .then(function (r) { return r.json().then(function (j) { if (!r.ok || !j.ok) throw 0; }); })
       .then(function () { form.hidden = true; ok.hidden = false; ok.scrollIntoView({ block: "center", behavior: "smooth" }); })
       .catch(function () { fallo.hidden = false; btn.disabled = false; txt.textContent = orig; });
