@@ -1,0 +1,23 @@
+---
+/** La esfera de Punto de Quiebre (isotipo oficial, estático). No se redibuja. */
+import { CRACK_PATHS } from "./crack";
+interface Props { tema?: "claro" | "oscuro"; id?: string; class?: string }
+const { tema = "claro", id = "esfera", class: clase } = Astro.props;
+const fondo = tema === "oscuro" ? "#F4F4F2" : "#121212";
+const gid = `${id}-g`, cid = `${id}-c`;
+---
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 204 204" role="img" aria-label="Esfera de Punto de Quiebre con una grieta de luz" class:list={["esfera", clase]}>
+  <defs>
+    <linearGradient id={gid} gradientUnits="userSpaceOnUse" x1="194" y1="20" x2="28" y2="178">
+      <stop offset="0" stop-color="#1E9BD7"/><stop offset=".5" stop-color="#D85DB2"/><stop offset="1" stop-color="#A43593"/>
+    </linearGradient>
+    <clipPath id={cid}><circle cx="100" cy="100" r="86"/></clipPath>
+  </defs>
+  <circle cx="100" cy="100" r="86" fill={fondo}/>
+  <g clip-path={`url(#${cid})`}>
+    {CRACK_PATHS.map((d) => <path d={d} fill={`url(#${gid})`}/>)}
+  </g>
+</svg>
+<style>
+  .esfera { width: 100%; height: auto; overflow: visible; }
+</style>

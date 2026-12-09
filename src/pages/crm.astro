@@ -1,0 +1,149 @@
+---
+import HomeLayout from "../layouts/HomeLayout.astro";
+import NavHome from "../components/NavHome.astro";
+import Cristales from "../components/Cristales.astro";
+import Recurso from "../components/Recurso.astro";
+import GaleriaCRM from "../components/GaleriaCRM.astro";
+import "../styles/producto.css";
+import { site } from "../content/site";
+const cintaB = [["No más ", "leads perdidos"], ["No más ", "vender por precio"], ["No más ", "cerrar persiguiendo"], ["No más ", "decidir a ciegas"], ["No más ", "hacerlo todo tú"]];
+const cintaN = [["Tu oferta ", "con margen"], ["Tu embudo ", "en el CRM"], ["Tu guion ", "de venta"], ["Procesos que funcionan ", "sin ti"], ["Tu tablero ", "semanal"]];
+const flecha = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+---
+<HomeLayout title="Multichat · CRM para ventas por WhatsApp · Punto de Quiebre" description="Multichat es el CRM para que tu equipo atienda, dé seguimiento y cierre ventas desde un solo lugar. 30 días de prueba gratis. Desde $1,490 MXN al mes." keywords={["Multichat", "Multichat CRM", "CRM para ventas", "CRM para WhatsApp", "CRM para pequeñas empresas", "CRM México", "seguimiento de ventas", "embudo de ventas", "bandeja de WhatsApp para equipos"]} migas="CRM Multichat" jsonld={[{ "@type": "SoftwareApplication", "@id": `${site.url}/crm#app`, name: "Multichat", alternateName: "Multichat CRM", applicationCategory: "BusinessApplication", operatingSystem: "Web", description: "CRM para que todo el equipo atienda, dé seguimiento y cierre ventas desde un solo lugar, con bandeja de WhatsApp, embudo, agenda y métricas.", url: `${site.url}/crm`, inLanguage: "es-MX", publisher: { "@id": `${site.url}/#organizacion` }, offers: { "@type": "Offer", price: "1490", priceCurrency: "MXN", url: `${site.url}/crm`, availability: "https://schema.org/InStock", description: "Suscripción mensual. 30 días de prueba gratuita para empresas nuevas." } }]}>
+
+<section class="hero cf px-hero">
+  <Cristales class="fondo" vb="0 0 1944 760" c="1800,110,300;120,470,220" />
+  <NavHome activa="/crm" />
+  <div class="px-hero-grid">
+    <div class="px-rev">
+      <div class="eti">Multichat · CRM de ventas</div>
+      <h1 class="tit" style="font-size:56px;margin-top:16px">Deja de perder ventas en el <b>chat.</b> Empieza a <span class="k">cerrar.</span></h1>
+      <p class="px-sub">Un CRM para que todo tu equipo atienda, dé seguimiento y cierre desde un solo lugar, con tus propios números siempre a la vista.</p>
+      <a class="btn btn-pri btn-brillo" href="/diagnostico" style="margin-top:30px"><span>Agenda tu diagnóstico</span> <i set:html={flecha} /></a>
+    </div>
+    <div class="px-rev"><GaleriaCRM /></div>
+  </div>
+</section>
+
+<section class="cf px-sec">
+  <Cristales class="fondo" vb="0 0 1944 1500" c="1890,200,150;60,1200,150" />
+  <div class="eti">Lo que resuelve</div>
+  <h2 class="tit" style="font-size:46px;margin-top:12px">Cada venta, <b>en su lugar.</b> <span style="color:var(--fprof)">Cada cliente, <span class="k">atendido.</span></span></h2>
+
+  <div class="zz px-rev">
+    <div class="zz-t"><span class="zz-n">01</span><small>Hoy: los mensajes se pierden entre chats y celulares.</small><h3>Todo tu WhatsApp en <b>una sola bandeja.</b></h3><p>Tu equipo ve las mismas conversaciones. Cada cliente tiene un responsable y nadie se pisa al contestar.</p></div>
+    <div class="zz-v shot izq"><img src="/img/capturas/crm-responsables.webp" width="1440" height="900" loading="lazy" alt="Lista de conversaciones del CRM con el responsable de cada cliente" /></div>
+  </div>
+
+  <div class="zz px-rev">
+    <div class="zz-t"><span class="zz-n">02</span><small>Hoy: prometes llamar y se te pasa.</small><h3>Ningún cliente se <b>enfría.</b></h3><p>Programa recordatorios y tareas para cada cliente. La app te avisa cuándo toca dar seguimiento.</p></div>
+    <div class="zz-v shot "><img src="/img/capturas/crm-seguimientos.webp" width="1440" height="900" loading="lazy" alt="Agenda del CRM con seguimientos y recordatorios del equipo" /></div>
+  </div>
+
+  <div class="zz px-rev">
+    <div class="zz-t"><span class="zz-n">03</span><small>Hoy: no sabes en qué punto va cada venta.</small><h3>Tu proceso de venta, <b>a la vista.</b></h3><p>Arma tu embudo con tus propias etapas y mueve a cada cliente conforme avanza. Ves quién va a cerrar y quién se atoró.</p></div>
+    <div class="zz-v shot "><img src="/img/capturas/crm-embudo.webp" width="1440" height="900" loading="lazy" alt="Embudo de ventas del CRM en columnas por etapa" /></div>
+  </div>
+
+  <div class="zz px-rev">
+    <div class="zz-t"><span class="zz-n">04</span><small>Hoy: no sabes qué vendedor ni qué canal te funciona.</small><h3>Decide con <b>tus números,</b> no con intuición.</h3><p>Metas por persona y un reporte semanal que te dice qué está funcionando y dónde mover.</p></div>
+    <div class="zz-v shot "><img src="/img/capturas/crm-metricas.webp" width="1440" height="900" loading="lazy" alt="Metas de ventas por empresa y por persona en el CRM" /></div>
+  </div>
+</section>
+
+<section class="cinta" aria-label="Lo que cambia con el CRM">
+  <div class="cinta-fila cinta-b">
+    <div class="cinta-pista cinta-izq">
+      {[0, 1].map((k) => (
+        <ul aria-hidden={k === 1 ? "true" : undefined}>
+          {cintaB.map(([a, b]) => <li>{a}<b>{b}</b></li>)}
+        </ul>
+      ))}
+    </div>
+  </div>
+  <div class="cinta-fila cinta-n">
+    <div class="cinta-pista cinta-der">
+      {[0, 1].map((k) => (
+        <ul aria-hidden={k === 1 ? "true" : undefined}>
+          {cintaN.map(([a, b]) => <li>{a}<b>{b}</b></li>)}
+        </ul>
+      ))}
+    </div>
+  </div>
+</section>
+
+<div style="margin-top:80px"></div>
+<Recurso texto="Cuéntanos cómo vendes hoy y te decimos si el CRM es para ti." />
+
+<div class="cm" id="cm" hidden>
+  <div class="cm-vel" data-cm-cerrar></div>
+  <div class="cm-card" role="dialog" aria-modal="true" aria-labelledby="cm-tit" tabindex="-1">
+    <button class="cm-x" type="button" aria-label="Cerrar" data-cm-cerrar>&times;</button>
+    <div class="cm-izq">
+    <div class="eti">Empieza hoy</div>
+    <h2 class="tit" id="cm-tit">Empieza con tu <span class="k">CRM.</span></h2>
+    <div class="cm-precio"><b>$1,490</b><span>pesos por mes</span></div>
+    <p class="cm-sub">Cuando termine tu prueba, elige cómo pagar:</p>
+    <fieldset class="cm-planes">
+      <legend class="cm-sr">Elige tu plan</legend>
+      <label><input type="radio" name="plan" value="mensual" checked /><span><b>Mensual</b><small>Se cobra cada mes</small></span></label>
+      <label><input type="radio" name="plan" value="6" /><span><b>6 meses</b><small>Pagas 6 meses juntos y ahorras 10%</small></span></label>
+      <label><input type="radio" name="plan" value="12" /><span><b>12 meses</b><small>Pagas 12 meses juntos y ahorras 20%</small></span></label>
+    </fieldset>
+    <p class="cm-nota">Eliges tu plan y pagas con Stripe desde la app (Ajustes → Suscripción). El precio exacto y el IVA los ves en la página de pago.</p>
+    </div>
+    <div class="cm-der">
+    <div class="cm-incluye">
+      <h3>Tu suscripción incluye</h3>
+      <ul>
+        <li><b>30 días de prueba gratuita</b> con acceso completo en toda empresa nueva</li>
+        <li><b>5 cuentas</b> de usuario</li>
+        <li><b>1 línea de WhatsApp</b></li>
+      </ul>
+      <p class="cm-canc"><b>Cancelación:</b> cancelas cuando quieras desde Ajustes → Suscripción. Tienes 7 días para reactivar; pasado ese plazo, tus datos se borran automáticamente.</p>
+    </div>
+    <a class="btn btn-pri btn-brillo" href={site.crmRegistro}><span>Empezar mi prueba gratis de 30 días</span> <i set:html={flecha} /></a>
+    <a class="cm-cuenta" href={site.crmLogin}>Ya tengo cuenta: entrar y suscribirme</a>
+    <button class="cm-luego" type="button" data-cm-cerrar>Ahora no</button>
+    </div>
+  </div>
+</div>
+
+<script is:inline>
+(function () {
+  var m = document.getElementById("cm"), meta = document.querySelector(".recurso");
+  if (!m || !meta) return;
+  var card = m.querySelector(".cm-card"), previo = null;
+  function abre() {
+    previo = document.activeElement;
+    m.hidden = false; document.documentElement.style.overflow = "hidden";
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) { card.classList.add("animate__animated", "animate__zoomIn"); m.classList.add("animate__animated", "animate__fadeIn"); }
+    card.focus();
+  }
+  function cierra() {
+    m.hidden = true; document.documentElement.style.overflow = "";
+    card.classList.remove("animate__animated", "animate__zoomIn"); m.classList.remove("animate__animated", "animate__fadeIn");
+    if (previo && previo.focus) previo.focus();
+  }
+  m.addEventListener("click", function (e) { if (e.target.closest("[data-cm-cerrar]")) cierra(); });
+  document.addEventListener("keydown", function (e) {
+    if (m.hidden) return;
+    if (e.key === "Escape") cierra();
+    if (e.key === "Tab") {
+      var f = card.querySelectorAll("a[href], button"); if (!f.length) return;
+      var a = f[0], z = f[f.length - 1];
+      if (e.shiftKey && (document.activeElement === a || document.activeElement === card)) { e.preventDefault(); z.focus(); }
+      else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
+    }
+  });
+  // Sale cada vez que se llega al final de la página; tras cerrarla, vuelve a salir al subir y volver a bajar.
+  var listo = true, t = 0;
+  new IntersectionObserver(function (es) {
+    if (es[0].isIntersecting) {
+      if (listo) { listo = false; clearTimeout(t); t = setTimeout(abre, 400); }
+    } else { clearTimeout(t); listo = true; }
+  }, { threshold: 0.35 }).observe(meta);
+})();
+</script>
+</HomeLayout>

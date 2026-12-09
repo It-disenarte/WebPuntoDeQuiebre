@@ -1,0 +1,48 @@
+---
+import Logo from "./brand/Logo.astro";
+import { site } from "../content/site";
+const redes = Object.entries(site.redes).filter(([, url]) => url);
+const c = site.contacto;
+---
+<footer class="pie modo-oscuro">
+  <div class="contenedor pie__grid">
+    <div class="pie__marca">
+      <Logo tema="oscuro" alto={44} id="logo-pie" />
+      <p>{site.promesa}</p>
+    </div>
+    <nav aria-label="Pie: negocios"><h2 class="pie__t">Negocios</h2>
+      <ul><li><a href="/programas">Programas</a></li><li><a href="/diagnostico">Diagnóstico</a></li></ul>
+    </nav>
+    <nav aria-label="Pie: marca"><h2 class="pie__t">Marca</h2>
+      <ul><li><a href="/nosotros">Nosotros</a></li><li><a href="/contacto">Contacto</a></li>
+      {site.appUrl && <li><a href={site.appUrl}>Entrar a la app</a></li>}</ul>
+    </nav>
+    {(c.correo || c.whatsapp || c.ciudad || c.horario || redes.length > 0) && (
+      <div><h2 class="pie__t">Contacto</h2>
+        <ul>
+          {c.correo && <li><a href={`mailto:${c.correo}`}>{c.correo}</a></li>}
+          {c.whatsapp && <li><a href={`https://wa.me/${c.whatsapp}`} data-evento="clic_whatsapp">WhatsApp</a></li>}
+          {c.ciudad && <li>{c.ciudad}</li>}
+          {c.horario && <li>{c.horario}</li>}
+          {redes.map(([n, url]) => <li><a href={url} rel="noopener" data-evento="clic_redes">{n[0].toUpperCase() + n.slice(1)}</a></li>)}
+        </ul>
+      </div>
+    )}
+  </div>
+  <div class="contenedor pie__base">
+    <p>© 2026 {site.razonSocial || site.nombre}. <a href="/aviso-de-privacidad">Aviso de privacidad</a> · <a href="/terminos">Términos y condiciones</a></p>
+    <p>Diseño y desarrollo: Diseñarte México</p>
+  </div>
+</footer>
+<style>
+  .pie { background: var(--bg); color: var(--fg); padding-top: var(--s-16); }
+  .pie__grid { display: grid; gap: var(--s-12) var(--s-8); grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); padding-bottom: var(--s-12); }
+  .pie__marca { grid-column: 1 / -1; display: grid; gap: var(--s-4); }
+  .pie__t { font-family: var(--font-body); font-weight: 500; font-size: var(--fs-caption); letter-spacing: 0.14em; color: var(--fg-2); margin-bottom: var(--s-4); }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; color: var(--fg-2); }
+  a { text-decoration: none; display: inline-block; padding: 8px 0; color: var(--fg); }
+  a:hover { text-decoration: underline; }
+  .pie__base { border-top: 1px solid var(--linea); padding-block: var(--s-6); display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-2) var(--s-8); color: var(--fg-2); font-size: 0.875rem; }
+  .pie__base a { color: var(--fg-2); text-decoration: underline; }
+  @media (min-width: 960px) { .pie__marca { grid-column: auto; } .pie__grid { grid-template-columns: 1.4fr 1fr 1fr 1fr; } }
+</style>

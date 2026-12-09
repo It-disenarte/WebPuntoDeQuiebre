@@ -1,0 +1,24 @@
+---
+import Logo from "./brand/Logo.astro";
+import Cristales from "./Cristales.astro";
+import { existsSync } from "node:fs";
+const hayLogoD = existsSync("public/img/logo-disenarte.webp");
+---
+<section class="retorno cf">
+  <Cristales class="fondo" vb="0 0 1944 640" c="1830,90,170;140,560,130" />
+  <div class="eti" style="display:table;margin-inline:auto">Un mismo equipo</div>
+  <h2 class="tit" style="font-size:54px;text-align:center;margin-top:14px">Imagen que <span class="k">atrae.</span> <span class="gris">Sistemas que <span class="k">escalan.</span></span></h2>
+  <div class="ciclo">
+    <div class="lado lado-a">
+      {hayLogoD ? <img src="/img/logo-disenarte.webp" alt="Diseñarte México" style="height:150px;width:auto" /> : <span class="dm dm-grande"><b>Diseñarte</b> México</span>}
+      <div class="et">Cuando tu empresa crece, <b>tu imagen crece con ella.</b></div>
+      <p>Imagen, publicidad y presencia digital</p>
+    </div>
+    <div class="lado lado-b">
+      <Logo tema="oscuro" alto={84} id="logo-ciclo" />
+      <div class="et">Cuando tu marca ya se ve bien, <b>te ayudamos a escalar.</b></div>
+      <p>Mentorías, CRM y acompañamiento</p>
+    </div>
+    <span class="cambio" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9h15M15 5l4 4-4 4M20 15H5M9 11l-4 4 4 4"/></svg></span>
+  </div>
+</section>

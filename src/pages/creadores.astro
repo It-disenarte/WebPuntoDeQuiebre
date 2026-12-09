@@ -1,0 +1,205 @@
+---
+import Esfera from "../components/brand/Esfera.astro";
+import HomeLayout from "../layouts/HomeLayout.astro";
+import NavHome from "../components/NavHome.astro";
+import Cristales from "../components/Cristales.astro";
+import "../styles/producto.css";
+const flecha = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+const ic = {
+  video: "M4 7h11a2 2 0 012 2v6a2 2 0 01-2 2H4zM17 11l4-2v6l-4-2",
+  carrusel: "M7 6h10v12H7zM3 8v8M21 8v8",
+  historia: "M5 5h14v10H9l-4 4z",
+  progreso: "M4 19l6-6 4 4 6-8",
+  descanso: "M12 4v2M12 18v2M4 12h2M18 12h2M6.3 6.3l1.4 1.4M16.3 16.3l1.4 1.4M6.3 17.7l1.4-1.4M16.3 7.7l1.4-1.4M12 8a4 4 0 100 8 4 4 0 000-8z",
+  planea: "M6 5h12a2 2 0 012 2v12a2 2 0 01-2 2H6a2 2 0 01-2-2V7a2 2 0 012-2zM16 3v4M8 3v4M4 11h16",
+};
+const cintaB = [["No es una agencia: ", "tú eres la cara"], ["No es un curso: ", "es tu herramienta"], ["No publica por ti: ", "tú decides qué sale"], ["No más ", "¿qué subo hoy?"], ["No más ", "hoja en blanco"]];
+const cintaN = [["Tu semana ", "ya planeada"], ["Tu guion ", "en pantalla"], ["Tu video ", "armado por la app"], ["Tu marca, ", "con tu voz"], ["Tu progreso ", "en sencillo"]];
+const largo = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"];
+const subs = ["Tu guion ya está listo", "Con textos para cada red", "Un detrás de cámaras de 3 min", "Otra pieza con tu guion guía", "Mira qué sí funcionó", "Hoy toca desconectar", "Tu siguiente semana, lista"];
+const dias = [["Lun", "Graba tu video", ic.video], ["Mar", "Carrusel", ic.carrusel], ["Mié", "Historia del día", ic.historia], ["Jue", "Graba tu video", ic.video], ["Vie", "Revisa tu progreso", ic.progreso], ["Sáb", "Descansa", ic.descanso], ["Dom", "Planea tu semana", ic.planea]];
+const fichas = [["Te guiamos y aprendes a hacerlo", "Cada pieza te explica el porqué"], ["Grabas con guion en pantalla", "Teleprompter sobre tu cámara"], ["Tus directos con guion", "Y el momento exacto para el clip"], ["Lo que está de moda, a tu estilo", "Tendencias adaptadas a tu marca"], ["No más agencias de marketing", "Tu contenido lo haces tú, con guía"], ["No más «¿qué subo hoy?»", "Tu parrilla ya está lista"]];
+---
+<HomeLayout title="App para creadores de contenido · Punto de Quiebre" description="Una app que te dice qué grabar cada semana, cómo decirlo y cómo se ve, con tu voz y tu estilo. Próximamente." keywords={["app para creadores de contenido", "marca personal", "guion para videos", "teleprompter", "calendario de contenido"]} migas="Creadores" noindex>
+
+<section class="hero cf px-hero cr-hero">
+  <Cristales class="fondo" vb="0 0 1944 900" c="1800,110,300;120,560,220" />
+  <NavHome activa="/creadores" />
+  <div class="px-rev" style="text-align:center">
+    <div class="hero-esfera"><Esfera id="esfera-hero" /></div>
+    <div class="eti" style="margin-top:18px">App para creadores</div>
+    <h1 class="tit" style="font-size:56px;margin-top:16px">Deja de preguntarte qué publicar. <b>Empieza a</b> <span class="k">grabar.</span></h1>
+    <p class="px-sub" style="margin-inline:auto">Una app que te dice qué grabar cada semana, cómo decirlo y cómo se ve, con tu voz y tu estilo.</p>
+  </div>
+  <div class="escena" aria-hidden="true">
+    <div class="telefono">
+      <div class="pant"><img src="/img/capturas/creadores-grabar.webp" width="780" height="1688" alt="Pantalla de grabar con el guion y las tres partes del video" /></div>
+    </div>
+    {fichas.map(([t, s]) => <div class="flota cristal"><b>{t}</b><small>{s}</small></div>)}
+  </div>
+</section>
+
+<section class="cf px-sec">
+  <Cristales class="fondo" vb="0 0 1944 700" c="1890,300,150;60,620,150" />
+  <div class="cal-grid">
+    <div class="cal-txt px-rev" data-anim="fadeInLeft">
+      <div class="eti">Tu semana</div>
+      <h2 class="tit" style="font-size:46px;margin-top:12px">Cada día sabes <b>qué toca.</b> <span style="color:var(--fprof)">Nada más.</span></h2>
+      <p class="cal-p">Abres la app, ves la tarea del día y la haces. Sin pensar qué sigue.</p>
+      <ul class="cal-lista">
+        {dias.map(([d, t, e], i) => <li data-i={i}><span class="d">{d}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d={e}/></svg><b>{t}</b></li>)}
+      </ul>
+    </div>
+    <div class="cal px-rev" data-anim="fadeInRight" aria-hidden="true">
+      <div class="cal-tapa"><span><i></i><i></i><i></i><i></i><i></i></span><em>Punto de Quiebre · Tu semana</em></div>
+      <div class="cal-hojas">
+        {dias.map(([d, t, e], i) => (
+          <div class="hoja" data-i={i} data-pos={i}>
+            <small>{largo[i]}</small>
+            <strong>{d === "Mié" ? "MIÉ" : d.toUpperCase()}</strong>
+            <div class="hoja-t"><span class="e"><svg viewBox="0 0 24 24"><path d={e}/></svg></span><span><b>{t}</b><em>{subs[i]}</em></span></div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="cf px-sec">
+  <Cristales class="fondo" vb="0 0 1944 900" c="1860,150,210;70,820,170" />
+  <div class="eti">Lo que resuelve</div>
+  <h2 class="tit" style="font-size:46px;margin-top:12px">De la hoja en blanco a una marca que <span class="k">publica.</span></h2>
+  <div class="bento">
+    <article class="b b-grande px-rev"><div class="ph"><img src="/img/capturas/creadores-hoy.webp" width="780" height="1688" loading="lazy" alt="Pantalla Tu día con la tarea de hoy" /></div><small>Antes: te sientas y no sabes qué publicar.</small><h3>Tu semana de contenido, <b>ya planeada.</b></h3><p>Cada semana recibes tus ideas con el guion completo y textos para cada red.</p></article>
+    <article class="b b-a px-rev"><div class="ph"><img src="/img/capturas/creadores-marca.webp" width="780" height="1688" loading="lazy" alt="Pantalla de la brújula de marca" /></div><small>Antes: no sabes cómo presentar tu marca.</small><h3>Tu marca, con <b>tu voz.</b></h3><p>Respondes 7 preguntas hablando y la app arma tu brújula de marca.</p></article>
+    <article class="b b-b px-rev"><div class="ph bajo"><img src="/img/capturas/creadores-grabar.webp" width="780" height="1688" loading="lazy" alt="Botón para grabar cada parte del video con el guion en pantalla" /></div><small>Antes: te frenas frente a la cámara.</small><h3>Lees, <b>grabas</b> y listo.</h3><p>Tu guion en pantalla y tu video armado por la app.</p></article>
+    <article class="b b-ancho px-rev"><div><small>Antes: publicas sin saber qué funciona.</small><h3>Ves lo que <b>sí te funciona.</b></h3><p>La app aprende de tus resultados y ajusta tu siguiente semana.</p></div>
+      <div class="ph ph-r"><img src="/img/capturas/creadores-progreso.webp" width="780" height="1688" loading="lazy" alt="Pantalla Tu progreso con las métricas del mes" /></div>
+    </article>
+  </div>
+</section>
+
+<section class="cinta" aria-label="Lo que cambia con la app">
+  <div class="cinta-fila cinta-b">
+    <div class="cinta-pista cinta-izq">
+      {[0, 1].map((k) => (
+        <ul aria-hidden={k === 1 ? "true" : undefined}>
+          {cintaB.map(([a, b]) => <li>{a}<b>{b}</b></li>)}
+        </ul>
+      ))}
+    </div>
+  </div>
+  <div class="cinta-fila cinta-n">
+    <div class="cinta-pista cinta-der">
+      {[0, 1].map((k) => (
+        <ul aria-hidden={k === 1 ? "true" : undefined}>
+          {cintaN.map(([a, b]) => <li>{a}<b>{b}</b></li>)}
+        </ul>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section class="prox cf px-rev">
+  <span class="prox-etq"><i></i> Próximamente</span>
+  <h2 class="tit" style="font-size:46px;margin-top:18px">Muy pronto podrás <span class="k">grabar</span> con ella.</h2>
+  <p>La app para creadores sigue en desarrollo. Estamos terminándola para que empieces a grabar con tu semana ya planeada.</p>
+</section>
+
+<div style="margin-top:80px"></div>
+
+<script is:inline>
+(function () {
+  var esc = document.querySelector(".escena");
+  if (!esc) return;
+  var tel = esc.querySelector(".telefono");
+  var fs = Array.prototype.slice.call(esc.querySelectorAll(".flota"));
+  var n = fs.length, reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var t0 = 0, raf = 0, activo = false;
+  var sm = function (x) { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
+  function pinta(t) {
+    var W = esc.clientWidth, H = esc.clientHeight, ancho = innerWidth >= 1100;
+    var R = Math.min(W * 0.27, 400), yC = 270, yF = 450;
+    var abre = sm((t - 1.2) / 5), w = (Math.PI * 2) / 14;
+    fs.forEach(function (f, i) {
+      if (!ancho) { f.style.transform = ""; f.style.opacity = ""; f.style.zIndex = ""; return; }
+      var th = -Math.PI / 4 - w * Math.max(0, t - 0.6) - i * (Math.PI * 2 / n) * abre;
+      var d = Math.sin(th), k = (d + 1) / 2;
+      var x = Math.cos(th) * R, y = yC + (yF - yC) * sm(k * 1.15 - 0.075);
+      var s = 0.86 + 0.2 * k, ap = sm((t - 0.5 - i * 0.18) / 0.7);
+      f.style.transform = "translate(" + x.toFixed(1) + "px," + y.toFixed(1) + "px) scale(" + (s * (0.6 + 0.4 * ap)).toFixed(3) + ")";
+      f.style.opacity = (ap * (0.72 + 0.28 * k)).toFixed(2);
+      f.style.zIndex = d > 0 ? 3 : 0;
+    });
+  }
+  function tick(now) {
+    if (!t0) t0 = now;
+    pinta((now - t0) / 1000);
+    raf = requestAnimationFrame(tick);
+  }
+  function empieza() {
+    esc.classList.add("va");
+    if (reduce) { pinta(30); return; }
+    tel.classList.add("animate__animated", "animate__backInUp");
+    var go = function () { activo = true; t0 = 0; raf = requestAnimationFrame(tick); };
+    var hecho = false;
+    tel.addEventListener("animationend", function () { if (!hecho) { hecho = true; tel.classList.remove("animate__animated", "animate__backInUp"); go(); } }, { once: true });
+  }
+  pinta(0);
+  var io = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { io.disconnect(); empieza(); } }, { threshold: 0.3 });
+  io.observe(esc);
+  addEventListener("resize", function () { if (reduce || !activo) pinta(reduce ? 30 : 0); });
+})();
+</script>
+
+<script is:inline>
+(function () {
+  var bento = document.querySelector(".bento");
+  if (!bento || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var visible = false, busy = false, est = 0;
+  new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }, { threshold: 0.4 }).observe(bento);
+  var cs = Array.prototype.slice.call(bento.querySelectorAll(".b"));
+  function baraja() {
+    if (!visible || busy || innerWidth < 1100) return;
+    if (cs.some(function (c) { return c.classList.contains("pre-anim") || c.classList.contains("animate__animated"); })) return;
+    var antes = cs.map(function (c) { return c.getBoundingClientRect(); });
+    est = (est + 1) % 8;
+    bento.dataset.d = est;
+    busy = true;
+    var ult = null;
+    cs.forEach(function (c, i) {
+      var r = c.getBoundingClientRect();
+      ult = c.animate([{ transform: "translate(" + (antes[i].left - r.left) + "px," + (antes[i].top - r.top) + "px)" }, { transform: "none" }], { duration: 520, easing: "cubic-bezier(.7,0,.3,1)", delay: i * 35, fill: "backwards" });
+    });
+    ult.onfinish = function () { busy = false; };
+  }
+  setInterval(baraja, 3200);
+})();
+</script>
+
+<script is:inline>
+(function () {
+  var cal = document.querySelector(".cal");
+  if (!cal) return;
+  var hs = Array.prototype.slice.call(cal.querySelectorAll(".hoja"));
+  var lis = Array.prototype.slice.call(document.querySelectorAll(".cal-lista li"));
+  var n = hs.length, cur = 0, visible = false;
+  function pon() {
+    hs.forEach(function (h, i) { h.dataset.pos = (i - cur + n) % n; });
+    lis.forEach(function (l, i) { l.classList.toggle("on", i === cur); });
+  }
+  pon();
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }, { threshold: 0.4 }).observe(cal);
+  setInterval(function () {
+    if (!visible || cal.classList.contains("pre-anim") || cal.classList.contains("animate__animated")) return;
+    var vieja = hs[cur];
+    cur = (cur + 1) % n;
+    vieja.classList.add("cae");
+    vieja.addEventListener("animationend", function () { vieja.classList.remove("cae"); }, { once: true });
+    pon();
+  }, 2600);
+})();
+</script>
+</HomeLayout>

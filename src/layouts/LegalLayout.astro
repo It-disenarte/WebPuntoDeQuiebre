@@ -1,0 +1,23 @@
+---
+import HomeLayout from "./HomeLayout.astro";
+import NavHome from "../components/NavHome.astro";
+import Cristales from "../components/Cristales.astro";
+import { site } from "../content/site";
+import "../styles/producto.css";
+import "../styles/legal.css";
+interface Props { title: string; description: string; h1: string; h1k: string; migas: string; intro: string }
+const { title, description, h1, h1k, migas, intro } = Astro.props;
+---
+<HomeLayout title={title} description={description} migas={migas}>
+<section class="hero cf px-hero lg-hero">
+  <Cristales class="fondo" vb="0 0 1944 760" c="1800,110,300;120,470,220" />
+  <NavHome activa="" />
+  <div class="lg-cuerpo">
+    <div class="eti">Legal</div>
+    <h1 class="tit" style="font-size:52px;margin-top:16px">{h1} <span class="k">{h1k}</span></h1>
+    <p class="lg-intro">{intro}</p>
+    <p class="lg-meta">Última actualización: {site.actualizacionLegal}</p>
+    <div class="lg-doc cristal"><slot /></div>
+  </div>
+</section>
+</HomeLayout>

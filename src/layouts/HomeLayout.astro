@@ -1,0 +1,166 @@
+---
+import Base from "./Base.astro";
+import Logo from "../components/brand/Logo.astro";
+import { site } from "../content/site";
+import "../styles/home.css";
+import "animate.css/animate.min.css";
+interface Props { title: string; description: string; noindex?: boolean; keywords?: string[]; migas?: string; jsonld?: object[]; ogImage?: string; ogType?: string }
+const { title, description, noindex = false, keywords, migas, jsonld, ogImage, ogType } = Astro.props;
+const c = site.contacto;
+const redes = Object.entries(site.redes).filter(([, url]) => url);
+const flecha = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+---
+<Base marco={false} title={title} description={description} noindex={noindex} keywords={keywords} migas={migas} jsonld={jsonld} ogImage={ogImage} ogType={ogType}>
+<div class="home">
+<div class="pagina">
+<slot />
+<nav class="barra-movil" aria-label="Acceso rápido">
+  <a href="/" data-sec="inicio" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/></svg>Inicio</a>
+  <a href="/#mentorias" data-sec="mentorias"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19l6-6 4 4 6-8"/></svg>Mentorías</a>
+  <a href="/#crm" data-sec="crm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V9M10 19V5M16 19v-7"/></svg>CRM</a>
+  <button type="button" class="mas" aria-expanded="false" aria-controls="hoja-mas" data-mas><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg>Más</button>
+  <a href="/diagnostico" class="cta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h12a2 2 0 012 2v12a2 2 0 01-2 2H6a2 2 0 01-2-2V7a2 2 0 012-2zM16 3v4M8 3v4M4 11h16"/></svg>Diagnóstico</a>
+</nav>
+<div class="vel-mas" data-vel hidden></div>
+<div class="hoja-mas" id="hoja-mas" role="dialog" aria-label="Más opciones" hidden>
+  <i aria-hidden="true"></i>
+  <a href="/como-nacimos">Cómo nacimos</a>
+  <a href="/creadores">Creadores</a>
+</div>
+</div>
+<footer class="pie-grande">
+  <div class="pg-grid">
+    <div class="pg-marca">
+      <a href="/" aria-label="Punto de Quiebre, inicio"><Logo tema="oscuro" alto={56} id="logo-pie" /></a>
+      <p>{site.promesa}</p>
+      <a class="btn btn-blanco btn-brillo" href="/diagnostico"><span>Agenda tu diagnóstico</span></a>
+    </div>
+    <nav aria-label="Pie: navegación"><h2>Explora</h2>
+      <ul><li><a href="/">Inicio</a></li><li><a href="/como-nacimos">Cómo nacimos</a></li><li><a href="/mentorias">Mentorías</a></li><li><a href="/crm">CRM</a></li><li><a href="/creadores">Creadores</a></li></ul>
+    </nav>
+    <nav aria-label="Pie: empezar"><h2>Empieza</h2>
+      <ul><li><a href="/diagnostico">Diagnóstico gratis</a></li><li><a href="/mentorias">Conoce el programa</a></li><li><a href="/crm">Conoce el CRM</a></li></ul>
+    </nav>
+    <div><h2>Contacto</h2>
+      <ul>
+        {c.correo && <li><a href={`mailto:${c.correo}`}>{c.correo}</a></li>}
+        {c.whatsapp && <li><a href={`https://wa.me/${c.whatsapp}`}>WhatsApp</a></li>}
+        {c.ciudad && <li>{c.ciudad}</li>}
+        {c.horario && <li>{c.horario}</li>}
+        {redes.map(([n, url]) => <li><a href={url} rel="noopener">{n[0].toUpperCase() + n.slice(1)}</a></li>)}
+        <li><a href="/diagnostico">Escríbenos desde el diagnóstico</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="pg-base">
+    <span>© 2026 {site.razonSocial || site.nombre} · Una marca de Diseñarte México</span>
+    <span><a href="/aviso-de-privacidad">Aviso de privacidad</a> · <a href="/terminos">Términos y condiciones</a></span>
+  </div>
+</footer>
+</div>
+<script is:inline>
+  // La esfera del hero esquiva el cursor (rápido, sin salirse de su zona) y regresa a su lugar.
+  (function () {
+    var el = document.querySelector(".hero-esfera");
+    if (!el || matchMedia("(prefers-reduced-motion: reduce)").matches || !matchMedia("(hover: hover)").matches) return;
+    // Física suave: el cursor la empuja y un resorte la lleva siempre de vuelta a su lugar (sin rebotes).
+    var x = 0, y = 0, vx = 0, vy = 0, mx = -9999, my = -9999, raf = 0, ZONA = 300, ALCANCE = 78, RESORTE = 0.006, AMORT = 0.82;
+    function paso() {
+      raf = 0;
+      var r = el.getBoundingClientRect();
+      var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+      var dx = cx - mx, dy = cy - my, d = Math.hypot(dx, dy) || 1;
+      if (d < ALCANCE) { var f = (ALCANCE - d) * 0.09; vx += dx / d * f; vy += dy / d * f; }
+      vx -= x * RESORTE; vy -= y * RESORTE;
+      vx *= AMORT; vy *= AMORT;
+      x += vx; y += vy;
+      var m = Math.hypot(x, y);
+      if (m > ZONA) { x = x / m * ZONA; y = y / m * ZONA; vx *= 0.5; vy *= 0.5; }
+      el.style.transform = "translate(" + x.toFixed(1) + "px," + y.toFixed(1) + "px)";
+      if (Math.abs(x) > 0.2 || Math.abs(y) > 0.2 || Math.abs(vx) > 0.05 || Math.abs(vy) > 0.05 || d < ALCANCE + 40) raf = requestAnimationFrame(paso);
+      else el.style.transform = "";
+    }
+    addEventListener("pointermove", function (e) {
+      if (e.pointerType !== "mouse") return;
+      mx = e.clientX; my = e.clientY;
+      if (!raf) raf = requestAnimationFrame(paso);
+    }, { passive: true });
+  })();
+</script>
+<script is:inline>
+  // Barra inferior (móvil): resalta la sección visible (solo en la Home).
+  (function () {
+    var links = document.querySelectorAll(".barra-movil a[data-sec]");
+    if (location.pathname !== "/" || !("IntersectionObserver" in window)) { links.forEach(function (a) { a.classList.remove("on"); }); return; }
+    var map = {};
+    links.forEach(function (a) { map[a.dataset.sec] = a; });
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting || !map[e.target.id]) return;
+        links.forEach(function (a) { a.classList.remove("on"); });
+        map[e.target.id].classList.add("on");
+      });
+    }, { rootMargin: "-40% 0px -50% 0px" });
+    Object.keys(map).forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
+  })();
+</script>
+<script is:inline>
+  // Hoja "Más" de la barra inferior (móvil).
+  (function () {
+    var b = document.querySelector("[data-mas]"), h = document.getElementById("hoja-mas"), v = document.querySelector("[data-vel]");
+    if (!b || !h) return;
+    function t(abrir) { h.hidden = v.hidden = !abrir; b.setAttribute("aria-expanded", String(abrir)); }
+    b.addEventListener("click", function () { t(h.hidden); });
+    v.addEventListener("click", function () { t(false); });
+    h.addEventListener("click", function (e) { if (e.target.closest("a")) t(false); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !h.hidden) { t(false); b.focus(); } });
+    // Cualquier toque fuera del menú (o desplazarse) lo cierra.
+    function fuera(e) { if (!h.hidden && !h.contains(e.target) && !b.contains(e.target)) t(false); }
+    document.addEventListener("pointerdown", fuera, true);
+    document.addEventListener("touchstart", fuera, { capture: true, passive: true });
+    addEventListener("scroll", function () { if (!h.hidden) t(false); }, { passive: true });
+  })();
+</script>
+<script is:inline>
+  // Entrada al hacer scroll: animate.css fadeInDown. Sin JS o con reduced-motion todo se ve normal.
+  (function () {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+    var els = document.querySelectorAll(".home .eti, .home .tit, .home .parrafo, .home .cita, .home .hero p, .home .hero > div:not(.nav) > .btn, .home .hero-esfera, .home .visual, .home .lado-a, .home .serv, .home .recurso, .home .pie-home, .home .paso, .home .apr, .home .cree, .home .sub-hist, .home .stat, .home .trans, .home .prom, .home .chips-p, .home .px-rev, .home .creemos");
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var el = e.target; io.unobserve(el);
+        var anim = el.dataset.anim ? "animate__" + el.dataset.anim : el.matches(".creemos") ? "animate__slideInUp" : el.classList.contains("stat") ? (el.matches(".stat:first-child") ? "animate__zoomInLeft" : el.matches(".stat:last-child") ? "animate__zoomInRight" : "animate__zoomInDown") : (el.closest(".pasos") || (el.closest(".aprende") && el.classList.contains("tit"))) ? "animate__slideInLeft" : (el.closest(".nacimos") && !el.classList.contains("visual")) ? "animate__slideInLeft" : (el.closest(".servicios") && el.classList.contains("tit")) ? "animate__slideInLeft" : ((el.closest(".retorno") || el.closest(".hero-baja")) && el.classList.contains("tit")) ? "animate__slideInDown" : "animate__fadeInDown";
+        el.classList.remove("pre-anim"); el.classList.add("animate__animated", anim);
+        el.addEventListener("animationend", function () { el.classList.remove("animate__animated", anim); el.style.animationDelay = ""; }, { once: true });
+      });
+    }, { threshold: 0.15 });
+    els.forEach(function (el) {
+      if (el.matches("h1")) return; // los títulos principales (h1) aparecen sin animación
+      var h = el.parentNode.children;
+      if (el.classList.contains("serv") || el.classList.contains("apr") || el.classList.contains("cree") || el.classList.contains("paso") || el.classList.contains("stat") || el.classList.contains("trans") || el.classList.contains("col") || el.classList.contains("prom")) el.style.animationDelay = (Array.prototype.indexOf.call(h, el) * 0.15) + "s";
+      el.classList.add("pre-anim"); io.observe(el);
+    });
+  })();
+</script>
+<script is:inline>
+  // "Un mismo equipo": con el scroll, Punto de Quiebre entra y se une a Diseñarte; al final aparece el ícono del centro.
+  (function () {
+    var c = document.querySelector(".ciclo");
+    if (!c || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var pend = false;
+    function calc() {
+      pend = false;
+      var r = c.getBoundingClientRect(), vh = innerHeight, ini = vh * 0.9, fin = vh * 0.38;
+      var p = Math.max(0, Math.min(1, (ini - r.top) / (ini - fin)));
+      var e = 1 - Math.pow(1 - p, 3);
+      c.style.setProperty("--pq", e.toFixed(3));
+      c.style.setProperty("--ic", Math.max(0, Math.min(1, (p - 0.78) / 0.22)).toFixed(3));
+    }
+    function pedir() { if (!pend) { pend = true; requestAnimationFrame(calc); } }
+    addEventListener("scroll", pedir, { passive: true });
+    addEventListener("resize", pedir);
+    calc();
+  })();
+</script>
+</Base>

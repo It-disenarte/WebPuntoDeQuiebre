@@ -1,0 +1,78 @@
+---
+import LegalLayout from "../layouts/LegalLayout.astro";
+import { site } from "../content/site";
+const c = site.contacto;
+---
+<LegalLayout
+  title="Aviso de privacidad · Punto de Quiebre"
+  description="Cómo Punto de Quiebre recaba, usa y protege tus datos personales, y cómo ejercer tus derechos de acceso, rectificación, cancelación y oposición (ARCO)."
+  h1="Aviso de"
+  h1k="privacidad."
+  migas="Aviso de privacidad"
+  intro="Aquí te explicamos qué datos pedimos cuando nos escribes, para qué los usamos y cómo puedes controlarlos."
+>
+  <h2>1. Quién es el responsable</h2>
+  <p><b>{site.responsable}</b>, titular de la marca <b>{site.nombre}</b> y del sitio <a href={site.url}>{site.url.replace("https://", "")}</a>, es responsable del tratamiento de tus datos personales, conforme a la Ley Federal de Protección de Datos Personales en Posesión de los Particulares y demás normativa aplicable en México.</p>
+  <dl>
+    {site.razonSocial && <><dt>Razón social</dt><dd>{site.razonSocial}</dd></>}
+    {site.domicilio && <><dt>Domicilio</dt><dd>{site.domicilio}</dd></>}
+    <dt>Correo de privacidad</dt><dd><a href={`mailto:${c.correo}`}>{c.correo}</a></dd>
+    <dt>WhatsApp</dt><dd><a href={`https://wa.me/${c.whatsapp}`}>427 100 41 83</a></dd>
+  </dl>
+
+  <h2>2. Qué datos recabamos</h2>
+  <p>Cuando llenas el formulario de diagnóstico o nos escribes, recabamos:</p>
+  <ul>
+    <li>Nombre.</li>
+    <li>Correo electrónico.</li>
+    <li>Número de WhatsApp (10 dígitos).</li>
+    <li>Qué hace tu negocio.</li>
+    <li>Lo que, en tus palabras, más está frenando a tu negocio.</li>
+  </ul>
+  <p>Si llegas a nosotros por WhatsApp o por correo, también tratamos los datos que nos compartas en esa conversación. <b>No pedimos datos personales sensibles</b> (salud, origen étnico, creencias, datos financieros ni bancarios) y te pedimos que no nos los envíes.</p>
+  <p>Si creas una cuenta en el CRM {site.crmNombre} (<a href={site.crmLogin}>crm.puntodequiebre.pro</a>), los datos de registro y de pago se tratan dentro de esa plataforma. Los pagos con tarjeta los procesa Stripe y nosotros no almacenamos los datos de tu tarjeta.</p>
+
+  <h2>3. Para qué usamos tus datos</h2>
+  <p><b>Finalidades necesarias</b> (sin ellas no podemos atenderte):</p>
+  <ul>
+    <li>Contactarte para agendar tu diagnóstico y acordar día y hora.</li>
+    <li>Evaluar tu caso y decirte si podemos ayudarte.</li>
+    <li>Responder tus dudas y dar seguimiento a tu solicitud.</li>
+    <li>Dar de alta y administrar tu cuenta, si contratas el CRM o un programa.</li>
+  </ul>
+  <p><b>Finalidades adicionales</b> (puedes negarte sin que eso afecte tu solicitud):</p>
+  <ul>
+    <li>Enviarte información sobre mentorías, el CRM {site.crmNombre} y otros servicios de {site.nombre}.</li>
+    <li>Mejorar el sitio y nuestros servicios con información agregada.</li>
+  </ul>
+  <p>Si no quieres que usemos tus datos para las finalidades adicionales, escríbenos a <a href={`mailto:${c.correo}`}>{c.correo}</a> con el asunto “Oposición a finalidades adicionales”.</p>
+
+  <h2>4. Con quién compartimos tus datos</h2>
+  <p>No vendemos ni rentamos tus datos. Los tratamos con nuestro propio equipo y, solo para operar el servicio, con proveedores que actúan por nuestra cuenta, como el servicio de correo electrónico con el que recibimos tus solicitudes, el hosting del sitio y, en el caso del CRM, el procesador de pagos. Estos proveedores solo pueden usar tus datos para prestarnos ese servicio.</p>
+  <p>Podremos entregar datos a una autoridad cuando la ley lo exija. Si en el futuro hiciéramos otra transferencia, te lo informaremos y, cuando se requiera, pediremos tu consentimiento.</p>
+
+  <h2>5. Cuánto tiempo los conservamos</h2>
+  <p>Conservamos tus datos el tiempo necesario para atender tu solicitud y la relación que se derive de ella, y después durante los plazos que exijan las obligaciones legales. Cuando ya no sean necesarios, los eliminamos o bloqueamos de forma segura.</p>
+
+  <h2>6. Tus derechos (ARCO)</h2>
+  <p>Tienes derecho a <b>acceder</b> a tus datos, <b>rectificarlos</b> si son inexactos, <b>cancelarlos</b> y <b>oponerte</b> a su tratamiento, además de revocar tu consentimiento y limitar el uso o la divulgación de tus datos.</p>
+  <p>Para ejercerlos, envía un correo a <a href={`mailto:${c.correo}`}>{c.correo}</a> con:</p>
+  <ul>
+    <li>Tu nombre y un medio para responderte.</li>
+    <li>Una copia de una identificación oficial.</li>
+    <li>La descripción clara de los datos y del derecho que quieres ejercer.</li>
+  </ul>
+  <p>Te responderemos en un máximo de 20 días hábiles. Si consideras que tu derecho no fue atendido, puedes acudir a la autoridad de protección de datos personales competente en México.</p>
+
+  <h2>7. Cookies y tecnologías similares</h2>
+  <p>Este sitio usa únicamente lo necesario para funcionar. Hoy <b>no utiliza cookies de publicidad ni de analítica de terceros</b>. Si más adelante incorporamos herramientas de medición, actualizaremos este aviso y, cuando corresponda, te pediremos tu consentimiento.</p>
+
+  <h2>8. Seguridad</h2>
+  <p>Usamos medidas técnicas y administrativas razonables para proteger tus datos contra pérdida, uso o acceso no autorizado. La conexión con este sitio va cifrada (HTTPS).</p>
+
+  <h2>9. Cambios a este aviso</h2>
+  <p>Podemos modificar este aviso por cambios legales o de nuestros servicios. La versión vigente siempre estará en esta página, con su fecha de actualización.</p>
+
+  <h2>10. Consentimiento</h2>
+  <p>Al marcar la casilla del formulario o al compartirnos tus datos, confirmas que leíste este aviso y aceptas el tratamiento de tus datos para las finalidades necesarias descritas arriba.</p>
+</LegalLayout>

@@ -1,0 +1,89 @@
+---
+import HomeLayout from "../layouts/HomeLayout.astro";
+import NavHome from "../components/NavHome.astro";
+import Cristales from "../components/Cristales.astro";
+import "../styles/producto.css";
+import "../styles/diagnostico.css";
+import { site } from "../content/site";
+const wa = `https://wa.me/${site.contacto.whatsapp}?text=${encodeURIComponent("Hola, vengo del sitio de Punto de Quiebre y quiero información sobre el diagnóstico.")}`;
+const flecha = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+const pasos = [
+  ["Recibimos tu solicitud", "Leemos lo que nos cuentas sobre tu negocio."],
+  ["Te contactamos", "Por WhatsApp o correo, para acordar el día y la hora."],
+  ["Hacemos el diagnóstico", "Revisamos tu negocio contigo y te decimos de frente si podemos ayudarte."],
+];
+---
+<HomeLayout title="Diagnóstico empresarial gratis · Punto de Quiebre" description="Revisamos tu negocio contigo, encontramos dónde se atora y te decimos de frente si podemos ayudarte. Llena el formulario y te contactamos." keywords={["diagnóstico empresarial", "diagnóstico de negocio gratis", "consultoría para dueños de negocio", "agendar diagnóstico", "asesoría para mi empresa"]} migas="Diagnóstico" jsonld={[{ "@type": "ContactPage", "@id": `${site.url}/diagnostico#pagina`, name: "Agenda tu diagnóstico", url: `${site.url}/diagnostico`, inLanguage: "es-MX", isPartOf: { "@id": `${site.url}/#sitio` } }]}>
+
+<section class="hero cf px-hero dg-hero">
+  <Cristales class="fondo" vb="0 0 1944 900" c="1800,110,300;120,640,220" />
+  <NavHome activa="/diagnostico" />
+  <div class="dg-grid">
+    <div class="dg-txt px-rev" data-anim="fadeInLeft">
+      <div class="eti">Diagnóstico</div>
+      <h1 class="tit" style="font-size:54px;margin-top:16px">Agenda tu <span class="k">diagnóstico.</span></h1>
+      <p class="px-sub">Revisamos tu negocio contigo, encontramos dónde se atora y te decimos de frente si podemos ayudarte.</p>
+      <ol class="dg-pasos">
+        {pasos.map(([t, d], i) => <li><span>{i + 1}</span><div><b>{t}</b><small>{d}</small></div></li>)}
+      </ol>
+    </div>
+
+    <div class="dg-card cristal px-rev" data-anim="fadeInRight">
+      <form id="dg-form" novalidate>
+        <div class="dg-campo"><label for="f-nombre">Tu nombre</label><input id="f-nombre" name="nombre" type="text" autocomplete="name" placeholder="Ej. Ana López" maxlength="80" required /><p class="dg-err" data-for="nombre"></p></div>
+        <div class="dg-fila">
+          <div class="dg-campo"><label for="f-correo">Tu correo</label><input id="f-correo" name="correo" type="email" autocomplete="email" placeholder="tu@negocio.com" required /><p class="dg-err" data-for="correo"></p></div>
+          <div class="dg-campo"><label for="f-wa">Tu WhatsApp</label><input id="f-wa" name="whatsapp" type="tel" autocomplete="tel-national" inputmode="numeric" placeholder="10 dígitos" required /><p class="dg-err" data-for="whatsapp"></p></div>
+        </div>
+        <div class="dg-campo"><label for="f-negocio">¿Qué hace tu negocio?</label><input id="f-negocio" name="negocio" type="text" placeholder="Ej. Restaurante con 2 sucursales" maxlength="120" required /><p class="dg-err" data-for="negocio"></p></div>
+        <div class="dg-campo"><label for="f-reto">¿Qué es lo que más te está frenando hoy?</label><textarea id="f-reto" name="reto" rows="4" placeholder="Cuéntanos en pocas líneas" maxlength="1000" required></textarea><p class="dg-err" data-for="reto"></p></div>
+        <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="dg-honey" aria-hidden="true" />
+        <div class="dg-campo dg-check"><label><input type="checkbox" name="privacidad" required /> <span>Acepto el <a href="/aviso-de-privacidad" target="_blank" rel="noopener">Aviso de privacidad</a></span></label><p class="dg-err" data-for="privacidad"></p></div>
+        <button class="btn btn-pri btn-brillo dg-enviar" type="submit"><span>Agenda tu diagnóstico</span> <i set:html={flecha} /></button>
+        <p class="dg-fallo" id="dg-fallo" role="alert" hidden>No pudimos enviar tu solicitud. Intenta de nuevo o escríbenos por WhatsApp.</p>
+        <p class="dg-wa">¿Prefieres escribirnos? <a href={wa} target="_blank" rel="noopener">WhatsApp 427 100 41 83</a></p>
+      </form>
+      <div class="dg-ok" id="dg-ok" role="status" hidden>
+        <span class="dg-ok-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+        <h2>Recibimos tu solicitud de diagnóstico.</h2>
+        <p>Te contactamos por WhatsApp o correo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+(function () {
+  var form = document.getElementById("dg-form");
+  if (!form) return;
+  var ok = document.getElementById("dg-ok"), fallo = document.getElementById("dg-fallo");
+  var btn = form.querySelector(".dg-enviar"), txt = btn.querySelector("span"), orig = txt.textContent;
+  function err(n, m) { var p = form.querySelector('.dg-err[data-for="' + n + '"]'); p.textContent = m || ""; var c = form.elements[n]; if (c) c.setAttribute("aria-invalid", m ? "true" : "false"); return !m; }
+  function valida() {
+    var f = form.elements, bien = true;
+    var nombre = f.nombre.value.trim(), correo = f.correo.value.trim(), wa = f.whatsapp.value.replace(/[\s\-().+]/g, "").replace(/^52/, ""), negocio = f.negocio.value.trim(), reto = f.reto.value.trim();
+    bien = err("nombre", nombre.length < 2 ? "Escribe tu nombre (mínimo 2 letras)." : nombre.length > 80 ? "Tu nombre es muy largo (máximo 80 caracteres)." : "") && bien;
+    bien = err("correo", !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(correo) ? "Escribe tu correo completo, por ejemplo tu@negocio.com." : "") && bien;
+    bien = err("whatsapp", !/^\d{10}$/.test(wa) ? "Escribe tu WhatsApp a 10 dígitos, sin espacios." : "") && bien;
+    bien = err("negocio", negocio.length < 3 ? "Cuéntanos en pocas palabras qué hace tu negocio." : "") && bien;
+    bien = err("reto", reto.length < 10 ? "Cuéntanos con un poco más de detalle (mínimo 10 caracteres)." : "") && bien;
+    bien = err("privacidad", !f.privacidad.checked ? "Para continuar, acepta el Aviso de privacidad." : "") && bien;
+    return bien;
+  }
+  form.addEventListener("input", function (e) { if (e.target.name) { var p = form.querySelector('.dg-err[data-for="' + e.target.name + '"]'); if (p && p.textContent) { p.textContent = ""; e.target.setAttribute("aria-invalid", "false"); } } });
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    fallo.hidden = true;
+    if (form.elements._honey.value) { form.hidden = true; ok.hidden = false; return; }
+    if (!valida()) { var m = form.querySelector('[aria-invalid="true"]'); if (m) m.focus(); return; }
+    btn.disabled = true; txt.textContent = "Enviando…";
+    var f = form.elements;
+    var datos = { nombre: f.nombre.value.trim(), correo: f.correo.value.trim(), whatsapp: f.whatsapp.value.trim(), negocio: f.negocio.value.trim(), reto: f.reto.value.trim(), privacidad: true, _honey: f._honey.value };
+    fetch("/api/diagnostico", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(datos) })
+      .then(function (r) { return r.json().then(function (j) { if (!r.ok || !j.ok) throw 0; }); })
+      .then(function () { form.hidden = true; ok.hidden = false; ok.scrollIntoView({ block: "center", behavior: "smooth" }); })
+      .catch(function () { fallo.hidden = false; btn.disabled = false; txt.textContent = orig; });
+  });
+})();
+</script>
+</HomeLayout>

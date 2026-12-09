@@ -1,0 +1,60 @@
+@import "./tokens.css";
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scrollbar-gutter: stable; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font-family: var(--font-body); font-weight: 400; font-size: var(--fs-body); line-height: 1.6;
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+}
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; }
+h1, h2, h3 {
+  font-family: var(--font-display); font-weight: 700; text-transform: uppercase; margin: 0; text-wrap: balance;
+}
+h1 { font-size: var(--fs-h1); line-height: 1.05; letter-spacing: 0.02em; }
+h2 { font-size: var(--fs-h2); line-height: 1.1; letter-spacing: 0.02em; }
+h3 { font-size: var(--fs-h3); line-height: 1.2; letter-spacing: 0.03em; }
+p { margin: 0; max-width: var(--measure); }
+.acento { color: var(--acento); }
+.lead { font-size: var(--fs-lead); font-weight: 300; line-height: 1.5; }
+
+:focus-visible { outline: 2px solid var(--pdq-foco); outline-offset: 2px; border-radius: 4px; }
+/* Destinos de foco por código (no interactivos): sin anillo */
+[tabindex="-1"]:focus, [tabindex="-1"]:focus-visible { outline: none; }
+
+.contenedor { width: min(100% - 2 * var(--s-6), var(--max)); margin-inline: auto; }
+.seccion { padding-block: var(--section-y); background: var(--bg); color: var(--fg); }
+
+.solo-lectores {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
+.saltar {
+  position: absolute; left: var(--s-4); top: -100px; z-index: 100; background: var(--pdq-negro); color: var(--pdq-blanco);
+  padding: var(--s-2) var(--s-4); border-radius: var(--r-pill);
+}
+.saltar:focus { top: var(--s-4); }
+
+/* Ceja / etiqueta */
+.ceja {
+  display: inline-block; padding: 6px 14px; border-radius: var(--r-pill);
+  background: var(--pdq-degradado-profundo); color: #fff;
+  font-weight: 500; font-size: var(--fs-caption); letter-spacing: 0.14em; text-transform: uppercase; line-height: 1.4;
+}
+
+/* Vidrio, con respaldo sólido */
+.vidrio {
+  background: rgb(255 255 255 / 0.9); border: 1px solid var(--pdq-gris-claro); border-radius: var(--r-card);
+}
+.modo-oscuro .vidrio { background: rgb(44 44 50 / 0.9); }
+@supports (backdrop-filter: blur(1px)) {
+  .vidrio { background: var(--vidrio-bg); backdrop-filter: blur(var(--vidrio-blur)); box-shadow: var(--sombra-vidrio); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .vidrio { background: #fff; backdrop-filter: none; }
+  .modo-oscuro .vidrio { background: #2c2c32; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}

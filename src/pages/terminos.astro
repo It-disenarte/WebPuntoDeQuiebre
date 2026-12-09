@@ -1,0 +1,60 @@
+---
+import LegalLayout from "../layouts/LegalLayout.astro";
+import { site } from "../content/site";
+const c = site.contacto;
+---
+<LegalLayout
+  title="Términos y condiciones · Punto de Quiebre"
+  description="Condiciones de uso del sitio de Punto de Quiebre y de la contratación de mentorías, del CRM Multichat y del diagnóstico: alcances, pagos, cancelación y responsabilidades."
+  h1="Términos y"
+  h1k="condiciones."
+  migas="Términos y condiciones"
+  intro="Las reglas claras para usar este sitio y contratar nuestros servicios."
+>
+  <h2>1. Quiénes somos</h2>
+  <p>{site.nombre} es una marca de <b>{site.responsable}</b>. Este sitio ({site.url.replace("https://", "")}) presenta nuestras mentorías, el CRM {site.crmNombre}, el diagnóstico y una app para creadores de contenido que está en desarrollo.</p>
+
+  <h2>2. Aceptación</h2>
+  <p>Al usar este sitio aceptas estos términos y el <a href="/aviso-de-privacidad">Aviso de privacidad</a>. Si no estás de acuerdo, te pedimos no usarlo.</p>
+
+  <h2>3. Qué ofrecemos</h2>
+  <ul>
+    <li><b>Diagnóstico:</b> una revisión de tu negocio contigo. Al final te decimos de frente si podemos ayudarte. No te obliga a contratar nada.</li>
+    <li><b>Mentorías:</b> programa de acompañamiento. Su alcance, duración, precio y forma de pago se acuerdan por escrito antes de contratar.</li>
+    <li><b>CRM {site.crmNombre}:</b> plataforma en línea para atender, dar seguimiento y cerrar ventas. Se contrata por suscripción desde <a href={site.crmLogin}>crm.puntodequiebre.pro</a>.</li>
+    <li><b>App para creadores:</b> actualmente en desarrollo. Lo que se muestra en el sitio puede cambiar antes de su lanzamiento y aún no puede contratarse.</li>
+  </ul>
+
+  <h2>4. Resultados</h2>
+  <p>Nuestro método y nuestras herramientas están pensados para ayudarte a ordenar y hacer crecer tu negocio, pero <b>no garantizamos resultados específicos</b> de ventas, ingresos o tiempo. Dependen de tu negocio, de tu mercado y de que apliques lo que trabajamos. Las cifras, capturas y ejemplos del sitio son ilustrativos.</p>
+
+  <h2>5. Suscripción al CRM {site.crmNombre}</h2>
+  <ul>
+    <li>Las empresas nuevas tienen una prueba de 30 días con acceso completo, 5 cuentas de usuario y una línea de WhatsApp.</li>
+    <li>Después de la prueba, el plan se paga por suscripción: mensual, por 6 meses o por 12 meses. El precio vigente se muestra al contratar, en pesos mexicanos.</li>
+    <li>Los pagos se procesan con Stripe. Nosotros no almacenamos los datos de tu tarjeta.</li>
+    <li>Puedes cancelar cuando quieras desde Ajustes → Suscripción dentro de la plataforma. Tienes 7 días para reactivar tu cuenta; pasado ese plazo, tus datos se borran automáticamente.</li>
+    <li>Eres responsable de la información de tus propios clientes que cargues en el CRM y de contar con las autorizaciones necesarias para tratarla.</li>
+  </ul>
+
+  <h2>6. Uso adecuado</h2>
+  <p>Te comprometes a usar el sitio y las plataformas de forma lícita, a no intentar acceder sin autorización a sistemas o datos, a no enviar spam ni contenido ilícito y a darnos información verdadera en los formularios.</p>
+
+  <h2>7. Propiedad intelectual</h2>
+  <p>La marca, el logotipo, los textos, el diseño, las imágenes y el software de {site.nombre} y de {site.crmNombre} son de {site.responsable} o se usan con licencia. No puedes copiarlos, venderlos ni usarlos sin autorización por escrito. La información de tu negocio que subas a nuestras plataformas sigue siendo tuya.</p>
+
+  <h2>8. Disponibilidad y enlaces</h2>
+  <p>Hacemos lo posible por que el sitio y las plataformas funcionen sin interrupciones, pero pueden tener mantenimientos o fallas. Este sitio puede enlazar a páginas de terceros; no controlamos su contenido ni sus políticas.</p>
+
+  <h2>9. Limitación de responsabilidad</h2>
+  <p>En la medida que la ley lo permita, {site.responsable} no será responsable por daños indirectos, pérdida de ganancias o de oportunidades derivados del uso del sitio o de decisiones tomadas con base en él. Esto no limita derechos que la ley no permite limitar.</p>
+
+  <h2>10. Cambios</h2>
+  <p>Podemos actualizar estos términos. La versión vigente es la publicada en esta página, con su fecha de actualización. Si cambian condiciones de un servicio que ya contrataste, te avisaremos.</p>
+
+  <h2>11. Ley aplicable</h2>
+  <p>Estos términos se rigen por las leyes de los Estados Unidos Mexicanos. Para cualquier controversia, las partes se someten a los tribunales competentes en México, renunciando a cualquier otro fuero que pudiera corresponderles.</p>
+
+  <h2>12. Contacto</h2>
+  <p>Escríbenos a <a href={`mailto:${c.correo}`}>{c.correo}</a> o por <a href={`https://wa.me/${c.whatsapp}`}>WhatsApp al 427 100 41 83</a>.</p>
+</LegalLayout>

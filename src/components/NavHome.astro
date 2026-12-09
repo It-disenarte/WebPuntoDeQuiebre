@@ -1,0 +1,12 @@
+---
+import Logo from "./brand/Logo.astro";
+interface Props { activa?: string }
+const { activa } = Astro.props;
+const flecha = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+const items = [["Inicio", "/"], ["Cómo nacimos", "/como-nacimos"], ["Mentorías", "/mentorias"], ["CRM", "/crm"], ["Creadores", "/creadores"]];
+---
+<div class="nav" style="position:relative">
+  <a href="/" aria-label="Punto de Quiebre, inicio"><Logo alto={54} id="logo-cab" /></a>
+  <nav class="menu" aria-label="Principal">{items.map(([t, h]) => <a href={h} aria-current={activa === h ? "page" : undefined}>{t}</a>)}</nav>
+  <a class="btn btn-pri btn-chico btn-brillo" href="/diagnostico"><span>Agenda tu diagnóstico</span> <i set:html={flecha} /></a>
+</div>

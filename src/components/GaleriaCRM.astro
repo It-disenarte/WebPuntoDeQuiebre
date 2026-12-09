@@ -1,0 +1,131 @@
+---
+/** Galería del CRM: una captura por cada sección del menú lateral, en una lista 3D que se aleja en diagonal y avanza con el scroll. Cada captura se abre en grande. */
+const pantallas = [
+  { id: "inicio", t: "Inicio", d: "Tus metas y tu día, desde que abres.", alt: "Pantalla de inicio del CRM con metas y avance del equipo" },
+  { id: "bandeja", t: "Bandeja", d: "Todas las conversaciones de WhatsApp en un solo lugar.", alt: "Bandeja del CRM con las conversaciones de los clientes" },
+  { id: "mi-panel", t: "Mi panel", d: "Tus números, siempre a la vista.", alt: "Panel personal del CRM con las cifras de ventas" },
+  { id: "reportes", t: "Reportes", d: "Los resultados de cada semana, sin armar nada a mano.", alt: "Pantalla de reportes del CRM" },
+  { id: "embudo", t: "Embudo", d: "Cada venta en su etapa, de prospecto a cierre.", alt: "Embudo de ventas del CRM por etapas" },
+  { id: "agenda-semana", t: "Agenda", d: "Tu semana y tus seguimientos, sin que se te pase nada.", alt: "Agenda semanal del CRM con las citas del equipo" },
+  { id: "contactos", t: "Contactos", d: "Tus clientes ordenados, con su etapa y su responsable.", alt: "Lista de contactos del CRM" },
+  { id: "empresas", t: "Empresas", d: "Tus clientes agrupados por empresa.", alt: "Lista de empresas del CRM" },
+  { id: "equipo", t: "Equipo", d: "Tu equipo conversa y se coordina dentro del mismo sistema.", alt: "Chat interno del equipo en el CRM" },
+  { id: "ajustes", t: "Ajustes", d: "Tu CRM a tu manera.", alt: "Ajustes y personalización del CRM" },
+];
+---
+<div class="galeria" data-galeria role="region" aria-roledescription="galería" aria-label="Pantallas del CRM">
+  <div class="g-stage" tabindex="0" aria-label="Galería de pantallas. Usa las flechas del teclado para cambiar de pantalla.">
+    {pantallas.map((p, i) => (
+      <button type="button" class="g-item" data-i={i} data-t={p.t} data-d={p.d} aria-label={`Ver ${p.t} en grande`}>
+        <img src={`/img/capturas/g-${p.id}.webp`} width="1440" height="900" alt={p.alt} loading={i < 3 ? "eager" : "lazy"} draggable="false" />
+      </button>
+    ))}
+  </div>
+  <p class="g-cap"><b></b> <span></span></p>
+</div>
+<script is:inline>
+  (function () {
+    var root = document.querySelector("[data-galeria]");
+    if (!root) return;
+    var stage = root.querySelector(".g-stage"), items = [].slice.call(root.querySelectorAll(".g-item")), n = items.length;
+    var capT = root.querySelector(".g-cap b"), capD = root.querySelector(".g-cap span"), cnt = {};
+    var calma = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var meta = 0, pos = 0, scrollOff = 0, vis = false, pausa = 0, expandido = false, ex = 0, arrastre = null, raf = 0, lastAct = -1, cerrar = { hidden: true, addEventListener: function () {} };
+    function wrap(d) { d = ((d % n) + n) % n; return d > n / 2 ? d - n : d; }
+    function act() { return ((Math.round(meta) % n) + n) % n; }
+    function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+    // Lista 3D: las pantallas se alejan en diagonal hacia arriba a la derecha; la más cercana sale por abajo a la izquierda.
+    function layout() {
+      var W = stage.clientWidth, H = stage.clientHeight;
+      stage.style.perspective = Math.round(W * 1.05) + "px";
+      var mov = W < 700;
+      stage.style.perspectiveOrigin = mov ? "50% 0%" : "88% 6%";
+      var cur = pos + scrollOff;
+      items.forEach(function (el, i) {
+        var t = ((((i - cur + 1.6) % n) + n) % n) - 1.6;            // posición en la lista: -1.6 (sale) … n-1.6 (lejos)
+        var x = -W * 0.07 + t * W * 0.1, y = H * 0.0 - t * H * 0.02, z = -t * W * 0.3;
+        if (mov) { x = t * W * 0.07; y = -t * H * 0.07; z = -t * W * 0.22; }
+        var o = clamp(1 + t * 1.1, 0, 1) * clamp((n - 2.4 - t) / 2.2, 0, 1);
+        // La tarjeta que llega al frente se endereza sola (y crece un poco); al alejarse vuelve a inclinarse.
+        var f = clamp(1 - Math.abs(t), 0, 1); f = f * f * (3 - 2 * f);
+        var ry = (mov ? -14 : -30) * (1 - f), sc = 1 + (mov ? 0.02 : 0.1) * f;
+
+        var e = ex * clamp(1 - Math.abs(wrap(i - cur)), 0, 1);           // peso de "pantalla completa" de esta tarjeta
+        if (e > 0) {
+          var S = Math.min(0.94 * W / el.offsetWidth, 0.94 * H / el.offsetHeight);
+          x += (0 - x) * e; y += (0 - y) * e; z += (0 - z) * e; ry += (0 - ry) * e; sc += (S - sc) * e; o += (1 - o) * e;
+        }
+        o *= 1 - ex * (1 - e);
+        el.style.transform = "translate3d(" + x.toFixed(1) + "px," + y.toFixed(1) + "px," + z.toFixed(1) + "px) rotateY(" + ry.toFixed(2) + "deg) scale(" + sc.toFixed(3) + ")";
+        el.style.opacity = o.toFixed(3);
+        el.style.zIndex = String(e > 0.2 ? 900 : Math.round(500 - t * 20));
+        el.style.pointerEvents = o < 0.25 ? "none" : "auto";
+      });
+      var i0 = act();
+      if (i0 !== lastAct) {
+        lastAct = i0;
+        items.forEach(function (el, i) { el.classList.toggle("act", i === i0); el.tabIndex = i === i0 ? 0 : -1; });
+        capT.textContent = items[i0].dataset.t; capD.textContent = items[i0].dataset.d;
+        cnt.textContent = String(i0 + 1).padStart(2, "0") + " / " + String(n).padStart(2, "0");
+      }
+    }
+    function tick() {
+      raf = 0;
+      var sc = (calma || expandido) ? scrollOff : scrollY / 240;
+      scrollOff += (sc - scrollOff) * 0.12;
+      var dp = meta - pos, de = (expandido ? 1 : 0) - ex;
+      pos += calma ? dp : dp * 0.11;
+      ex += calma ? de : de * 0.14;
+      layout();
+      if (vis && (Math.abs(dp) > 0.0008 || Math.abs(sc - scrollOff) > 0.0008 || Math.abs(de) > 0.001)) raf = requestAnimationFrame(tick);
+    }
+    function pedir() { if (!raf) raf = requestAnimationFrame(tick); }
+    function ir(delta) { meta += delta; pedir(); }
+    function irA(i) { meta += wrap(i - act()); pedir(); }
+    stage.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight" || e.key === "ArrowDown") { e.preventDefault(); pausa = Date.now() + 9000; ir(1); }
+      else if (e.key === "ArrowLeft" || e.key === "ArrowUp") { e.preventDefault(); pausa = Date.now() + 9000; ir(-1); }
+      else if (e.key === "Home") { e.preventDefault(); irA(0); }
+      else if (e.key === "End") { e.preventDefault(); irA(n - 1); }
+    });
+    // Arrastrar con el dedo o el ratón (avanza la lista)
+    var ax = 0, am = 0;
+    stage.addEventListener("pointerdown", function (e) { if (expandido) return; arrastre = { x: e.clientX, base: meta, moved: false }; ax = e.clientX; });
+    addEventListener("pointermove", function (e) {
+      if (!arrastre) return;
+      var dx = e.clientX - arrastre.x;
+      if (Math.abs(dx) > 6) arrastre.moved = true;
+      if (arrastre.moved) { meta = arrastre.base - dx / (stage.clientWidth * 0.14); pedir(); }
+    });
+    addEventListener("pointerup", function () {
+      if (!arrastre) return;
+      if (arrastre.moved) { pausa = Date.now() + 9000; meta = Math.round(meta); pedir(); var a0 = arrastre; setTimeout(function () { if (arrastre === a0) arrastre = null; }, 0); a0.fin = true; }
+      else arrastre = null;
+    });
+    items.forEach(function (el, i) {
+      el.addEventListener("click", function () {
+        if (arrastre && arrastre.moved) { arrastre = null; return; }
+        pausa = Date.now() + 9000;
+        if (i !== act()) irA(i);
+      });
+    });
+    // Ver la pantalla completa ahí mismo, dentro de la galería
+    function alternar(abrirla) {
+      if (abrirla === undefined) abrirla = !expandido;
+      expandido = abrirla; root.classList.toggle("ex", expandido); cerrar.hidden = !expandido;
+      pedir();
+    }
+    cerrar.addEventListener("click", function (e) { e.stopPropagation(); alternar(false); });
+    addEventListener("keydown", function (e) { if (e.key === "Escape" && expandido) alternar(false); });
+    // Avance automático suave (solo con la galería visible y sin interacción)
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; if (vis) pedir(); }, { threshold: 0.2 }).observe(root); else vis = true;
+    if (!calma) {
+      var hover = false;
+      root.addEventListener("pointerenter", function () { hover = true; }); root.addEventListener("pointerleave", function () { hover = false; });
+      setInterval(function () { if (vis && !hover && !expandido && Date.now() > pausa && !root.contains(document.activeElement)) ir(1); }, 3200);
+      addEventListener("scroll", function () { if (vis) pedir(); }, { passive: true });
+    }
+    addEventListener("resize", layout);
+    layout();
+  })();
+</script>

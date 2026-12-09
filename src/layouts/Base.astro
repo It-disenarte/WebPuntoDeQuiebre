@@ -1,0 +1,93 @@
+---
+import "../styles/global.css";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { site } from "../content/site";
+interface Props {
+  title: string; description: string; noindex?: boolean; marco?: boolean;
+  keywords?: string[]; ogImage?: string; ogType?: string;
+  /** Nombre de la página para las migas de pan (JSON-LD). Si se omite, no se genera BreadcrumbList. */
+  migas?: string;
+  /** Datos estructurados extra de la página. */
+  jsonld?: object[];
+}
+const { title, description, noindex = false, marco = true, keywords = [], ogImage = "/og/og-default.png", ogType = "website", migas, jsonld = [] } = Astro.props;
+const base = (Astro.site?.href ?? site.url + "/").replace(/\/$/, "");
+const ruta = Astro.url.pathname.replace(/\/$/, "");
+const canonical = base + (ruta || "/");
+const imagen = ogImage.startsWith("http") ? ogImage : base + ogImage;
+const ogTitulo = title.replace(/\s·\sPunto de Quiebre$/, "");
+const redes = Object.values(site.redes).filter(Boolean);
+const id = (k: string) => `${base}/#${k}`;
+const organizacion = {
+  "@type": "Organization", "@id": id("organizacion"), name: site.nombre, url: base + "/",
+  logo: { "@type": "ImageObject", url: base + "/brand/logo-512.png", width: 512, height: 512 },
+  description: "Mentorías, CRM y acompañamiento con métricas para dueños de negocio que quieren crecer sin depender de ellos.",
+  email: site.contacto.correo,
+  parentOrganization: { "@type": "Organization", name: "Diseñarte México", url: "https://disenartemx.com" },
+  areaServed: { "@type": "Country", name: "México" },
+  contactPoint: [{ "@type": "ContactPoint", contactType: "ventas", email: site.contacto.correo, telephone: "+" + site.contacto.whatsapp, availableLanguage: "es-MX", areaServed: "MX" }],
+  ...(redes.length ? { sameAs: redes } : {}),
+};
+const sitio = { "@type": "WebSite", "@id": id("sitio"), url: base + "/", name: site.nombre, inLanguage: "es-MX", publisher: { "@id": id("organizacion") } };
+const grafo: object[] = [organizacion, sitio];
+if (migas && ruta) {
+  grafo.push({ "@type": "BreadcrumbList", itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Inicio", item: base + "/" },
+    { "@type": "ListItem", position: 2, name: migas, item: canonical },
+  ] });
+}
+grafo.push(...jsonld);
+const datos = JSON.stringify({ "@context": "https://schema.org", "@graph": grafo });
+---
+<!doctype html>
+<html lang="es-MX">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {keywords.length > 0 && <meta name="keywords" content={keywords.join(", ")} />}
+    <meta name="robots" content={noindex ? "noindex, follow" : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"} />
+    <meta name="author" content="Punto de Quiebre · Diseñarte México" />
+    <meta name="application-name" content="Punto de Quiebre" />
+    <meta name="geo.region" content="MX" />
+    <meta name="format-detection" content="telephone=no" />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="es-MX" href={canonical} />
+    <link rel="alternate" hreflang="x-default" href={canonical} />
+    <meta property="og:site_name" content="Punto de Quiebre" />
+    <meta property="og:locale" content="es_MX" />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={ogTitulo} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={imagen} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Punto de Quiebre: mentorías y CRM para escalar tu empresa" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={ogTitulo} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imagen} />
+    <link rel="icon" href="/favicon/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="icon" href="/favicon/favicon-192.png" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/favicon/apple-touch-icon.png" sizes="180x180" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
+    <link rel="preload" href="/fonts/josefin-sans-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/manrope-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/manrope-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/manrope-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/manrope-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <meta name="theme-color" content="#F4F4F2" />
+    <script type="application/ld+json" set:html={datos}></script>
+  </head>
+  <body>
+    <a class="saltar" href="#contenido">Saltar al contenido</a>
+    {marco && <Header />}
+    <main id="contenido"><slot /></main>
+    {marco && <Footer />}
+  </body>
+</html>

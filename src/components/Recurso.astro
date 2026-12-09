@@ -1,0 +1,14 @@
+---
+interface Props { texto?: string }
+const { texto = "Descubre dónde se atora tu negocio y por dónde empezar." } = Astro.props;
+import Esfera from "./brand/Esfera.astro";
+import Cristales from "./Cristales.astro";
+---
+<div class="cf">
+  <Cristales class="fondo" vb="0 0 1944 320" c="70,20,110;1890,300,120" />
+  <section class="recurso">
+    <div class="disco" aria-hidden="true"><Esfera id="esfera-recurso" /></div>
+    <div style="position:relative"><div class="gratis">Gratis</div><h2 class="tit" style="font-size:52px;margin-top:10px">Diagnóstico de tu <span class="k">negocio</span></h2><p style="opacity:.88;font-size:19px;margin-top:12px">{texto}</p></div>
+    <a class="btn btn-blanco btn-xl btn-brillo" href="/diagnostico" style="position:relative;margin-right:300px"><span>Comienza aquí</span></a>
+  </section>
+</div>

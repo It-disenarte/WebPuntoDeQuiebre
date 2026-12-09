@@ -1,0 +1,16 @@
+---
+import HomeLayout from "../layouts/HomeLayout.astro";
+import NavHome from "../components/NavHome.astro";
+import "../styles/legal.css";
+---
+<HomeLayout title="Página no encontrada · Punto de Quiebre" description="La página que buscas no existe o cambió de lugar." noindex>
+<section class="hero cf lg-hero">
+  <NavHome activa="" />
+  <div class="lg-cuerpo" style="text-align:center">
+    <div class="eti">Error 404</div>
+    <h1 class="tit" style="font-size:54px;margin-top:16px">Esta página <span class="k">no existe.</span></h1>
+    <p class="lg-intro">Puede que el enlace haya cambiado. Vuelve al inicio o agenda tu diagnóstico.</p>
+    <p style="margin-top:28px"><a class="btn btn-pri btn-brillo" href="/"><span>Ir al inicio</span></a></p>
+  </div>
+</section>
+</HomeLayout>

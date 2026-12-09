@@ -1,0 +1,16 @@
+.home .lg-hero { padding-bottom: 90px; }
+.home .lg-cuerpo { max-width: 820px; margin: 36px auto 0; text-align: left; }
+.home .lg-hero .lg-cuerpo[style] { text-align: center; }
+.home .lg-intro { font-size: 17px; line-height: 1.6; color: #3c3c42; margin: 18px 0 0; }
+.home .lg-meta { font-size: 13px; color: var(--gris); margin: 14px 0 0; }
+.home .lg-doc { margin-top: 34px; border-radius: 26px; padding: 40px 44px; }
+.home .lg-doc h2 { font-family: var(--font-body); font-weight: 600; font-size: 21px; line-height: 1.25; text-transform: none; letter-spacing: -.01em; margin: 34px 0 10px; }
+.home .lg-doc h2:first-child { margin-top: 0; }
+.home .lg-doc p, .home .lg-doc li { font-size: 15.5px; line-height: 1.65; color: #34343a; }
+.home .lg-doc p { margin: 0 0 12px; }
+.home .lg-doc ul { margin: 0 0 12px; padding-left: 22px; display: grid; gap: 6px; }
+.home .lg-doc a { color: var(--fprof); text-decoration: underline; }
+.home .lg-doc dl { margin: 0 0 12px; display: grid; grid-template-columns: max-content 1fr; gap: 6px 18px; font-size: 15.5px; }
+.home .lg-doc dt { font-weight: 600; }
+.home .lg-doc dd { margin: 0; color: #34343a; }
+@media (max-width: 700px) { .home .lg-doc { padding: 26px 20px; } .home .lg-hero h1.tit { font-size: clamp(30px, 8vw, 44px) !important; } .home .lg-doc dl { grid-template-columns: 1fr; gap: 0; } .home .lg-doc dd { margin-bottom: 8px; } }

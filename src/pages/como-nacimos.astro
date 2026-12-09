@@ -1,0 +1,112 @@
+---
+import Esfera from "../components/brand/Esfera.astro";
+import HomeLayout from "../layouts/HomeLayout.astro";
+import NavHome from "../components/NavHome.astro";
+import Cristales from "../components/Cristales.astro";
+import Retorno from "../components/Retorno.astro";
+import Recurso from "../components/Recurso.astro";
+import { existsSync } from "node:fs";
+const hayFoto = existsSync("public/img/equipo-nacimos.webp");
+const aprendimos = [
+  { ic: "M4 10v4h3l6 4V6L7 10zM16 9a4 4 0 010 6", t: "Más publicidad no siempre es más ventas.", d: "Sin medir, no se sabe qué anuncio trae clientes y cuál solo gasta dinero." },
+  { ic: "M12 4a8 8 0 100 16c1.5 0 2-1 1.5-2s0-2 1.5-2h2a3 3 0 003-3c0-4-3.5-9-8-9zM8 11h.01M12 8h.01M16 10h.01", t: "Una nueva imagen no cambia el proceso.", d: "Si la forma de vender sigue igual, los resultados también siguen igual." },
+  { ic: "M12 5a3 3 0 100 6 3 3 0 000-6zM5 20c0-4 3-6 7-6s7 2 7 6", t: "Cuando todo depende del dueño, la empresa se detiene.", d: "Sin sistemas, crecer significa trabajar más horas. Y las horas se acaban." },
+];
+const creemos = [
+  { t: "Medir antes de invertir.", d: "Cada decisión se toma con los números de tu empresa, no con corazonadas." },
+  { t: "Sistemas antes que esfuerzo.", d: "Una empresa que escala no depende de que su dueño trabaje más." },
+  { t: "Acompañar, no solo aconsejar.", d: "Estamos contigo mientras lo implementas y revisamos juntos los resultados." },
+];
+import { site } from "../content/site";
+---
+<HomeLayout title="Cómo nacimos · Historia de Punto de Quiebre" description="Punto de Quiebre nace dentro de Diseñarte México, después de más de 20 años de ayudar a empresas a verse y comunicar mejor. Esta es nuestra historia." keywords={["Punto de Quiebre historia", "Diseñarte México", "quiénes somos", "más de 20 años de experiencia", "cómo nacimos"]} migas="Cómo nacimos" jsonld={[{ "@type": "AboutPage", "@id": `${site.url}/como-nacimos#pagina`, name: "Cómo nacimos", url: `${site.url}/como-nacimos`, inLanguage: "es-MX", isPartOf: { "@id": `${site.url}/#sitio` } }]}>
+
+<section class="hero hist-hero cf hero-baja">
+  <Cristales class="fondo" vb="0 0 1944 760" c="1800,110,300;120,470,220" />
+  <NavHome activa="/como-nacimos" />
+  <div class="hero-esfera"><Esfera id="esfera-hero" /></div>
+  <div class="eti" style="margin-top:22px">Cómo nacimos</div>
+  <h1 class="tit" style="font-size:58px;margin-top:14px">De la <b>imagen</b> al <span class="k">sistema.</span></h1>
+  <p class="sub-hist">Punto de Quiebre nace dentro de <span class="dm"><b>Diseñarte</b> México</span>, después de más de 20 años de ayudar a empresas a verse y comunicar mejor. Esta es nuestra historia.</p>
+</section>
+
+<section class="pasos">
+  <div class="pz pz-1"><article class="paso paso-1">
+    <i class="tinte" aria-hidden="true"></i>
+    <span class="num">01</span>
+    <div><div class="eti2">El origen</div><h2 class="tit" style="font-size:30px"><span class="dm"><b>Diseñarte</b> México</span></h2><p>Más de 20 años creando la imagen, la publicidad y la presencia digital de empresas de todos los tamaños.</p></div>
+  </article></div>
+  <div class="pz pz-2"><article class="paso paso-2">
+    <i class="tinte" aria-hidden="true"></i>
+    <span class="num">02</span>
+    <div><div class="eti2">Lo que vimos</div><h2 class="tit" style="font-size:30px">Un <span class="k">patrón.</span></h2><p>Empresas con gran potencial que, después de crecer, se detenían. Mejor imagen y más anuncios no bastaban.</p></div>
+  </article></div>
+  <div class="pz pz-3"><article class="paso paso-3">
+    <i class="tinte" aria-hidden="true"></i>
+    <span class="num">03</span>
+    <div><div class="eti2">Lo que hicimos</div><h2 class="tit" style="font-size:30px"><span class="pdq"><span class="p">Punto de</span> <span class="q">Quiebre</span></span></h2><p>Mentorías, un CRM y métricas para que las empresas escalen con método.</p></div>
+  </article></div>
+  <svg class="grietas" viewBox="0 0 1440 330" preserveAspectRatio="none" aria-hidden="true">
+    <path pathLength="1" d="M518 0L490 66L432 188L504 330"/>
+    <path pathLength="1" d="M979 0L950 82L994 135L1008 238L936 330"/>
+  </svg>
+</section>
+
+<section class="cf aprende" style="padding:90px 0 0">
+  <Cristales class="fondo" vb="0 0 1944 700" c="1890,300,150;60,620,150" />
+  <div class="eti">En el camino</div>
+  <h2 class="tit" style="font-size:46px;margin-top:12px">Lo que <b>aprendimos</b> en 20 <span class="k">años.</span></h2>
+  <div class="aprs">
+    {aprendimos.map((a) => (
+      <article class="apr cristal">
+        <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d={a.ic}/></svg></span>
+        <h3>{a.t}</h3><p>{a.d}</p>
+      </article>
+    ))}
+  </div>
+</section>
+
+<section class="creemos">
+  <div class="eti2">Lo que creemos</div>
+  <h2 class="tit" style="font-size:46px;margin-top:10px">Lo que nos <span class="k">mueve.</span></h2>
+  <div class="crees">
+    {creemos.map((c, i) => (
+      <article class="cree"><span class="n">0{i + 1}</span><h3>{c.t}</h3><p>{c.d}</p></article>
+    ))}
+  </div>
+</section>
+
+<section class="equipo cf">
+  <Cristales class="fondo" vb="0 0 1944 900" c="1880,60,130;60,760,140" />
+  <div class="eti">Nuestro equipo</div>
+  <div class="eq-cab">
+    <h2 class="tit" style="font-size:46px">Detrás de cada <b>proyecto,</b> un <span class="k">equipo.</span></h2>
+    <p>Las mismas personas que llevan la imagen de tu marca te acompañan a hacerla crecer.</p>
+  </div>
+  <div class="foto-grande"><div class="sombra-color"></div><div class="marco">{hayFoto && <img src="/img/equipo-nacimos.webp" alt="Equipo de Diseñarte México y Punto de Quiebre" />}</div></div>
+</section>
+
+<Retorno />
+<Recurso />
+<script is:inline>
+  // Activa el ciclo romper → flotar → reconstruir solo mientras la sección está a la vista.
+  (function () {
+    var el = document.querySelector(".pasos");
+    if (!el || !("IntersectionObserver" in window)) return;
+    new IntersectionObserver(function (es) { el.classList.toggle("vivo", es[0].isIntersecting); }, { threshold: 0.3 }).observe(el);
+  })();
+</script>
+<script is:inline>
+  // Foto del equipo: al llegar con el scroll, destello de flash y aparece la foto.
+  (function () {
+    var f = document.querySelector(".foto-grande");
+    if (!f || matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+    f.classList.add("f-pre");
+    var io = new IntersectionObserver(function (es) {
+      if (!es[0].isIntersecting) return;
+      io.disconnect(); f.classList.add("f-go");
+    }, { threshold: 0.35 });
+    io.observe(f);
+  })();
+</script>
+</HomeLayout>

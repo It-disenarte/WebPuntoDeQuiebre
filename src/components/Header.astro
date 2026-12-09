@@ -1,0 +1,60 @@
+---
+import Logo from "./brand/Logo.astro";
+import Button from "./Button.astro";
+import { site } from "../content/site";
+const actual = Astro.url.pathname.replace(/\/$/, "") || "/";
+---
+<header class="cab" data-cab>
+  <div class="contenedor cab__fila">
+    <a href="/" class="cab__logo" aria-label="Punto de Quiebre, inicio"><Logo alto={56} id="logo-cab" /></a>
+    <nav class="cab__nav" aria-label="Principal">
+      {site.menu.map((m) => <a href={m.href} aria-current={actual === m.href ? "page" : undefined}>{m.texto}</a>)}
+      {site.appUrl && <a href={site.appUrl} class="cab__app" data-evento="clic_entrar_app">Entrar a la app</a>}
+    </nav>
+    <Button href="/diagnostico" flecha class="cab__cta">Agenda tu diagnóstico</Button>
+    <button class="cab__burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-movil" data-burger>
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+  <div id="menu-movil" class="movil modo-oscuro" hidden>
+    <nav aria-label="Menú móvil">
+      {site.menu.map((m) => <a href={m.href} aria-current={actual === m.href ? "page" : undefined}>{m.texto}</a>)}
+      <a href="/contacto">Contacto</a>
+      {site.appUrl && <a href={site.appUrl}>Entrar a la app</a>}
+      <Button href="/diagnostico" flecha>Agenda tu diagnóstico</Button>
+    </nav>
+  </div>
+</header>
+<style>
+  .cab { position: sticky; top: 0; z-index: 50; transition: background-color 200ms, border-color 200ms; border-bottom: 1px solid transparent; }
+  .cab.es-scroll { background: rgb(244 244 242 / 0.8); border-color: var(--pdq-gris-claro); }
+  @supports (backdrop-filter: blur(1px)) { .cab.es-scroll { backdrop-filter: blur(16px); } }
+  .cab__fila { display: flex; align-items: center; gap: var(--s-8); min-height: 80px; }
+  .cab__logo { display: block; margin-right: auto; }
+  .cab__nav { display: none; gap: var(--s-8); align-items: center; }
+  .cab__nav a { text-decoration: none; font-weight: 500; font-size: 0.9375rem; padding: 12px 0; position: relative; }
+  .cab__nav a[aria-current="page"]::after, .cab__nav a:hover::after { content: ""; position: absolute; left: 0; right: 0; bottom: 6px; height: 1px; background: currentColor; }
+  .cab__app { color: var(--pdq-gris); }
+  .cab :global(.cab__cta) { display: none; }
+  .cab__burger { background: none; border: 0; width: 44px; height: 44px; display: grid; place-items: center; color: var(--fg); cursor: pointer; }
+  .movil { position: fixed; inset: 80px 0 0 0; padding: var(--s-8) var(--s-6); overflow: auto; background: var(--bg); color: var(--fg); }
+  .movil[hidden] { display: none; }
+  .movil nav { display: flex; flex-direction: column; gap: var(--s-4); align-items: flex-start; }
+  .movil nav > a:not(.btn) { font-family: var(--font-display); font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; font-size: 1.5rem; text-decoration: none; padding: 8px 0; }
+  @media (min-width: 960px) {
+    .cab__nav { display: flex; }
+    .cab :global(.cab__cta) { display: inline-flex; min-height: 44px; padding: 0 22px; font-size: 0.9375rem; }
+    .cab__burger, .movil { display: none; }
+  }
+</style>
+<script>
+  const cab = document.querySelector<HTMLElement>("[data-cab]")!;
+  const b = cab.querySelector<HTMLButtonElement>("[data-burger]")!;
+  const m = document.getElementById("menu-movil")!;
+  const toggle = (abrir: boolean) => { m.hidden = !abrir; b.setAttribute("aria-expanded", String(abrir)); b.setAttribute("aria-label", abrir ? "Cerrar menú" : "Abrir menú"); document.body.style.overflow = abrir ? "hidden" : ""; };
+  b.addEventListener("click", () => toggle(m.hidden));
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !m.hidden) { toggle(false); b.focus(); } });
+  m.addEventListener("click", (e) => { if ((e.target as HTMLElement).closest("a")) toggle(false); });
+  const onScroll = () => cab.classList.toggle("es-scroll", scrollY > 8);
+  onScroll(); addEventListener("scroll", onScroll, { passive: true });
+</script>

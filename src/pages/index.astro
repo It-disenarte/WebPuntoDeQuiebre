@@ -1,0 +1,190 @@
+---
+import { existsSync } from "node:fs";
+import HomeLayout from "../layouts/HomeLayout.astro";
+import NavHome from "../components/NavHome.astro";
+import Retorno from "../components/Retorno.astro";
+import Recurso from "../components/Recurso.astro";
+import { site } from "../content/site";
+import Esfera from "../components/brand/Esfera.astro";
+import Cristales from "../components/Cristales.astro";
+
+const hayFoto = existsSync("public/img/equipo.webp");
+const flecha = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+const I = {
+  ok: "M5 12l5 5L20 7",
+  reloj: "M12 4a8 8 0 100 16 8 8 0 000-16zM12 8v4l3 2",
+  vacio: "M12 4a8 8 0 100 16 8 8 0 000-16z",
+  cal: "M6 5h12a2 2 0 012 2v12a2 2 0 01-2 2H6a2 2 0 01-2-2V7a2 2 0 012-2zM16 3v4M8 3v4M4 11h16",
+  gente: "M9 5a3 3 0 100 6 3 3 0 000-6zM3 20c0-3 3-5 6-5s6 2 6 5M16 4a3 3 0 010 6M21 20c0-2-1-4-3-5",
+  doc: "M7 3h7l5 5v13H7zM14 3v5h5",
+  lista: "M4 6h16M4 12h10M4 18h6",
+  barras: "M4 19V9M10 19V5M16 19v-7M22 19H2",
+  linea: "M4 19l6-6 4 4 6-8",
+  precio: "M12 4a8 8 0 100 16 8 8 0 000-16zM12 7v10",
+  persona: "M9 5a3 3 0 100 6 3 3 0 000-6zM3 20c0-3 3-5 6-5s6 2 6 5",
+  meta: "M12 4a8 8 0 100 16 8 8 0 000-16zM12 9a3 3 0 100 6 3 3 0 000-6z",
+  marca: "M5 4h14v16l-7-4-7 4z",
+};
+// [icono, texto, clase, valor]
+type Fila = [keyof typeof I, string, string?, string?];
+const mentorias: { sec?: string; filas: Fila[] }[] = [
+  { sec: "Entregables", filas: [["ok", "Diagnóstico de tu empresa", "ok"], ["ok", "Plan de 90 días", "ok"], ["reloj", "Guion de venta", "on"], ["vacio", "Proceso de seguimiento"], ["vacio", "Tablero de métricas"], ["vacio", "Revisión de resultados"]] },
+  { sec: "Próxima sesión", filas: [["cal", "Jueves · 10:00"]] },
+];
+const crm: { sec?: string; filas: Fila[] }[] = [
+  { sec: "Embudo de esta semana", filas: [["gente", "Prospectos", "", "128"], ["cal", "Citas", "", "46"], ["doc", "Propuestas", "", "21"], ["ok", "Cierres", "on", "7"]] },
+  { sec: "Pendientes", filas: [["lista", "Seguimiento a 14 propuestas"], ["barras", "Reporte del mes"]] },
+];
+const servicios = [
+  { nom: "Mentorías", buscar: "Mi programa · 90 días", datos: mentorias, estilo: "background:var(--negro);z-index:1", color: "var(--blanco)", luz: true, id: "mentorias" },
+  { nom: "CRM", buscar: "Buscar cliente o venta", datos: crm, estilo: "background:var(--degp);top:-18px;z-index:2", color: "#fff", id: "crm", compra: true, captura: "/img/capturas/crm-bandeja.webp" },
+  { nom: "Creadores", estilo: "background:linear-gradient(165deg,#1E9BD7 0%,#3A4FA8 45%,#D85DB2 120%);z-index:3", color: "#fff", id: "creadores", captura: "/img/capturas/creadores-hoy.webp", movil: true, alt: "Pantalla Tu día de la app para creadores" },
+];
+---
+<HomeLayout title="Punto de Quiebre · Mentorías y CRM para escalar tu empresa" description="Mentorías para dueños de negocio y Multichat, un CRM para vender más. Ordena tu empresa, mide tus números y crece sin depender de ti." keywords={["consultoría para dueños de negocio", "mentoría empresarial", "escalar mi empresa", "CRM para ventas", "CRM para WhatsApp", "Multichat CRM", "diagnóstico empresarial", "ordenar mi negocio", "Punto de Quiebre"]}>
+
+<section class="hero" id="inicio">
+  <Cristales vb="0 0 1944 760" c="1800,110,300;120,470,220" />
+  <NavHome activa="/" />
+  <div style="position:relative">
+    <div class="hero-esfera"><Esfera id="esfera-hero" /></div>
+    <h1 class="tit">Tu <b>empresa</b> ya demostró que <span class="k">funciona.</span><br /><span style="color:var(--fprof)">Ahora hagámosla <span class="k rot" data-rot>escalar</span><span class="k">.</span></span></h1>
+    <p>Mentorías con acompañamiento, un CRM para dar seguimiento a tus clientes y una app para tu presencia digital.</p>
+    <a class="btn btn-pri btn-brillo" href="/diagnostico"><span>Listo para comenzar</span> <i set:html={flecha} /></a>
+  </div>
+</section>
+
+<section class="nacimos cf" id="nacimos">
+  <Cristales class="fondo" vb="0 0 1944 860" c="60,170,150;1010,820,120" />
+  <div>
+    <div class="px-rev" style="display:flex;align-items:baseline;gap:18px"><span class="mas20 txt-degp">+<span data-cuenta="20">20</span></span><span class="tit" style="font-size:48px">años</span></div>
+    <h2 class="tit" style="font-size:48px;margin-top:6px">de <span class="dm"><b>Diseñarte</b> México</span><br />nos <span class="k">respaldan.</span></h2>
+    <p class="parrafo" style="margin-top:28px">Durante dos décadas hemos llevado la publicidad, la imagen y la presencia digital de empresas de todos los tamaños. En ese camino vimos un patrón: negocios con gran potencial que dejan de crecer. Saben arrancar, pero no saben cómo dar el siguiente paso.</p>
+    <p class="parrafo"><span class="pdq"><span class="p">Punto de</span> <span class="q">Quiebre</span></span> <b style="color:var(--negro)">nace para ese momento.</b> Te ayudamos a ver nuevas rutas, construir sistemas y crecer con método.</p>
+    <blockquote class="cita cristal" style="margin-inline:0">“Una buena imagen atrae clientes. Un buen sistema hace que la empresa crezca.”</blockquote>
+  </div>
+  <div class="visual" aria-hidden="true">
+    <div class="sombra-color"></div>
+    <div class="foto">{hayFoto && <img src="/img/equipo.webp" alt="Equipo de Punto de Quiebre y Diseñarte México" width="2000" height="1125" loading="lazy" />}</div>
+  </div>
+</section>
+
+<Retorno />
+
+<section class="cf servicios" style="padding:110px 0 0">
+  <Cristales class="fondo" vb="0 0 1944 900" c="1860,150,210;70,820,170" />
+  <h2 class="tit" style="font-size:54px">Todo lo que <b>necesitas</b> <span style="color:var(--fprof)">para <span class="k">escalar.</span></span></h2>
+  <div class="servs">
+    {servicios.map((s) => (
+      <div class="serv" id={s.id} style={s.estilo}>
+        {s.luz && <div class="luz" style="width:560px;height:560px;right:-220px;top:-220px"></div>}
+        {s.arcos && <Cristales vb="0 0 560 620" c="520,40,170;40,580,140" />}
+        <div class="nom" style={`color:${s.color}`}>{s.nom} <i></i></div>
+        {s.captura ? (
+          <div class={`win win-img ${s.movil ? "win-movil" : ""}`}><img src={s.captura} alt={s.alt ?? "Bandeja del CRM"} loading="lazy" /></div>
+        ) : (
+        <div class="win" aria-hidden="true">
+          <div class="wb"><b></b><b></b><b></b></div>
+          <div class="bus">{s.buscar}</div>
+          {s.datos.map((g) => (
+            <>
+              <div class="sec">{g.sec}</div>
+              {g.filas.map(([ic, txt, cl, v]) => (
+                <div class={`it ${cl ?? ""}`}><span class="ic"><svg viewBox="0 0 24 24"><path d={I[ic]}/></svg></span>{txt}{v && <span class="v">{v}</span>}</div>
+              ))}
+            </>
+          ))}
+        </div>
+        )}
+        {s.compra && (
+          <div class="serv-compra">
+            <small>$1,490 pesos por mes · 30 días de prueba gratis</small>
+            <a class="btn btn-blanco btn-brillo" href={site.crmRegistro}><span>Empezar mi prueba gratis</span></a>
+            <a class="serv-cuenta" href={site.crmLogin}>Ya tengo cuenta: entrar y suscribirme</a>
+          </div>
+        )}
+      </div>
+    ))}
+  </div>
+</section>
+
+<section class="cierre cf">
+  <Cristales class="fondo" vb="0 0 1944 560" c="240,330,190;1720,170,140" />
+  <p class="tit" style="font-size:36px;color:var(--gris);max-width:none">Construiste algo que <span class="k" style="color:var(--gris)">funciona.</span></p>
+  <p class="tit" style="font-size:110px;line-height:1.05;margin-top:10px;max-width:none">Ahora <b>hazlo</b> <span class="k" style="color:var(--fprof)">crecer.</span></p>
+</section>
+
+<Recurso />
+<script is:inline>
+  // Palabra rotativa del hero. Sin JS o con reducir movimiento se queda en "escalar".
+  (function () {
+    var el = document.querySelector("[data-rot]");
+    if (!el || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(iniciar);
+    function iniciar() {
+    var palabras = ["escalar", "crecer", "despegar", "escalar", "avanzar", "evolucionar", "escalar", "liderar", "volar", "escalar"];
+    var i = 0;
+    var w = document.createElement("span");
+    w.className = "rot-w"; w.textContent = el.textContent;
+    el.textContent = ""; el.appendChild(w);
+    el.style.width = Math.ceil(el.getBoundingClientRect().width + el.offsetHeight * 0.08) + "px";
+    function medir(t) { var m = w.cloneNode(true); m.textContent = t; m.style.cssText = "position:absolute;visibility:hidden;white-space:nowrap"; el.appendChild(m); var r = m.getBoundingClientRect().width; el.removeChild(m); return Math.ceil(r + el.offsetHeight * 0.08); }
+    function siguiente() {
+      i = (i + 1) % palabras.length;
+      w.classList.add("sale");
+      setTimeout(function () {
+        w.textContent = palabras[i];
+        el.style.width = medir(palabras[i]) + "px";
+        w.classList.remove("sale"); w.classList.add("entra");
+        void w.offsetWidth;
+        w.classList.remove("entra");
+      }, 280);
+    }
+    setInterval(siguiente, 2300);
+    }
+  })();
+</script>
+<script is:inline>
+  // Contador del "+20": sube de 0 a 20 al entrar en pantalla. Sin JS o con reducir movimiento se ve "20".
+  (function () {
+    var el = document.querySelector("[data-cuenta]");
+    if (!el || matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+    var fin = parseInt(el.dataset.cuenta, 10);
+    el.style.display = "inline-block";
+    el.style.fontVariantNumeric = "tabular-nums";
+    el.style.width = el.getBoundingClientRect().width + "px";
+    el.style.textAlign = "left";
+    el.textContent = "0";
+    var io = new IntersectionObserver(function (es) {
+      if (!es[0].isIntersecting) return;
+      io.disconnect();
+      var t0 = performance.now(), dur = 1100;
+      (function paso(t) {
+        var k = Math.min(1, (t - t0) / dur);
+        el.textContent = Math.round(fin * (1 - Math.pow(1 - k, 3)));
+        if (k < 1) requestAnimationFrame(paso);
+      })(t0);
+    }, { threshold: 0.5 });
+    io.observe(el);
+  })();
+</script>
+<script is:inline>
+  // La cita se tiñe con el degradado de la marca conforme se hace scroll (texto blanco al llegar).
+  (function () {
+    var q = document.querySelector(".cita");
+    if (!q) return;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) { q.style.setProperty("--p", "1"); return; }
+    var pend = false;
+    function calc() {
+      pend = false;
+      var r = q.getBoundingClientRect(), vh = innerHeight, ini = vh * 0.92, fin = vh * 0.5;
+      var p = Math.max(0, Math.min(1, (ini - r.top) / (ini - fin)));
+      q.style.setProperty("--p", p.toFixed(3));
+    }
+    function pedir() { if (!pend) { pend = true; requestAnimationFrame(calc); } }
+    addEventListener("scroll", pedir, { passive: true });
+    addEventListener("resize", pedir);
+    calc();
+  })();
+</script>
+</HomeLayout>

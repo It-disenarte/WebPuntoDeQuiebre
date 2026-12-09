@@ -1,0 +1,28 @@
+---
+/**
+ * Logo horizontal en SVG en línea. Usa las fuentes autohospedadas del sitio (Manrope 300 y Josefin Sans 700)
+ * y IDs únicos para poder repetirse en la misma página. Geometría copiada de los SVG oficiales.
+ */
+import { CRACK_PATHS } from "./crack";
+interface Props { tema?: "claro" | "oscuro"; alto?: number; id?: string; class?: string }
+const { tema = "claro", alto = 40, id = "logo", class: clase } = Astro.props;
+const oscuro = tema === "oscuro";
+const esfera = oscuro ? "#F4F4F2" : "#121212";
+const texto = oscuro ? "#F4F4F2" : "#121212";
+const gid = `${id}-g`, cid = `${id}-c`;
+const ancho = Math.round((alto * 542) / 204);
+---
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 542 204" width={ancho} height={alto} role="img" aria-label="Punto de Quiebre" class={clase}>
+  <defs>
+    <linearGradient id={gid} gradientUnits="userSpaceOnUse" x1="194" y1="20" x2="28" y2="178">
+      <stop offset="0" stop-color="#1E9BD7"/><stop offset=".5" stop-color="#D85DB2"/><stop offset="1" stop-color="#A43593"/>
+    </linearGradient>
+    <clipPath id={cid}><circle cx="100" cy="100" r="86"/></clipPath>
+  </defs>
+  <circle class="logo__esfera" cx="100" cy="100" r="86" fill={esfera}/>
+  <g class="logo__esfera" clip-path={`url(#${cid})`}>
+    {CRACK_PATHS.map((d) => <path d={d} fill={`url(#${gid})`}/>)}
+  </g>
+  <text x="226" y="84" font-family="Manrope, system-ui, sans-serif" font-weight="300" font-size="34" letter-spacing="9" fill={texto}>PUNTO DE</text>
+  <text x="224" y="146" font-family="Josefin Sans, system-ui, sans-serif" font-weight="700" font-size="60" letter-spacing="3" fill={texto}>QUIEBRE</text>
+</svg>

@@ -1,0 +1,218 @@
+---
+import HomeLayout from "../layouts/HomeLayout.astro";
+import NavHome from "../components/NavHome.astro";
+import Cristales from "../components/Cristales.astro";
+import Esfera from "../components/brand/Esfera.astro";
+import Recurso from "../components/Recurso.astro";
+const flecha = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+const stats: [string, string, string][] = [["12", "", "semanas"], ["4", "", "etapas"], ["3.5", " h", "en vivo cada semana"]];
+// Diagrama orbital: cada tarjeta se libera de un punto negro que viaja en una órbita
+const cartas = [
+  { tag: "Oferta", n: "01", viejo: "Vendes por precio", nuevo: "Precio con margen" },
+  { tag: "Clientes", n: "02", viejo: "Solo por recomendación", nuevo: "Canal propio + CRM" },
+  { tag: "Cierres", n: "03", viejo: "Persiguiendo", nuevo: "Con método" },
+  { tag: "Números", n: "04", viejo: "A ciegas", nuevo: "Tablero semanal" },
+];
+// d = diámetro (% del sistema), puntos: [índice de tarjeta (4 = el que completa el sistema), ángulo]
+const orbitas = [
+  { d: 52, punteada: false, t: 26, dir: "normal", dl: 0, pts: [[0, 35]] },
+  { d: 68, punteada: true, t: 38, dir: "reverse", dl: -9, pts: [[1, 200]] },
+  { d: 84, punteada: false, t: 52, dir: "normal", dl: -20, pts: [[2, 120]] },
+  { d: 100, punteada: true, t: 68, dir: "reverse", dl: -31, pts: [[3, 300], [4, 100]] },
+];
+const pos = (ang: number) => `left:${(50 + 50 * Math.sin((ang * Math.PI) / 180)).toFixed(2)}%;top:${(50 - 50 * Math.cos((ang * Math.PI) / 180)).toFixed(2)}%`;
+const etapas = [
+  { sem: "Semanas 1 a 3", n: "Decide", q: "¿A dónde voy y qué vendo?", l: ["Tu punto de quiebre", "Tu visión y tus números", "Haz que te elijan"], bg: "linear-gradient(180deg,#134e6f,#17496c)", h: 300 },
+  { sem: "Semanas 4 a 6", n: "Vende", q: "¿Cómo consigo y cierro clientes sin perseguirlos?", l: ["Haz que te encuentren", "Haz que te compren", "Cierra sin perseguir"], bg: "linear-gradient(180deg,#1b4a70,#3b3a74)", h: 380 },
+  { sem: "Semanas 7 a 9", n: "Opera", q: "¿Cómo funciona mi negocio sin mí?", l: ["Lo que prometes, lo cumples", "Procesos que funcionan sin ti", "Haz que tu negocio trabaje contigo"], bg: "linear-gradient(180deg,#4a3178,#6b2160)", h: 460 },
+  { sem: "Semanas 10 a 12", n: "Dirige", q: "¿Qué números miro y cómo crezco?", l: ["Los números que mandan", "Tu equipo", "Haz que tu negocio escale"], bg: "radial-gradient(circle at 90% 0%, rgb(107 33 96 / .5), transparent 55%), #121212", h: 540, esfera: true },
+];
+const nos = [["No es escuela:", "nadie te califica"], ["No es un curso de marketing:", "te enseña a dirigir"], ["No es una agencia:", "tú operas tu sistema"]];
+import { site } from "../content/site";
+---
+<HomeLayout title="Mentorías empresariales · Sistema 360 · Punto de Quiebre" description="Mentoría en grupo de 12 semanas para dueños de negocio: instala un sistema medible en tu empresa y recupera tu tiempo. Agenda tu diagnóstico gratis." keywords={["mentorías empresariales", "mentoría para dueños de negocio", "consultoría para empresas", "sistema 360", "procesos documentados", "escalar un negocio", "negocio que funcione sin ti", "consultoría de negocios México"]} migas="Mentorías" jsonld={[{ "@type": "Service", "@id": `${site.url}/mentorias#servicio`, name: "Mentorías · Sistema 360", serviceType: "Mentoría y consultoría empresarial", description: "Programa en grupo de 12 semanas para instalar en tu empresa un sistema que se puede medir.", provider: { "@id": `${site.url}/#organizacion` }, areaServed: { "@type": "Country", name: "México" }, url: `${site.url}/mentorias` }]}>
+
+<section class="hero hist-hero cf">
+  <Cristales class="fondo" vb="0 0 1944 760" c="1800,110,300;120,470,220" />
+  <NavHome activa="/mentorias" />
+  <div class="hero-esfera"><Esfera id="esfera-hero" /></div>
+  <div class="eti" style="margin-top:22px">Mentorías · Sistema 360</div>
+  <h1 class="tit" style="font-size:58px;margin-top:14px">Deja de <b>hacerlo todo.</b> Empieza a <span class="k">dirigir.</span></h1>
+  <p class="sub-hist">Un programa en grupo de 12 semanas para instalar en tu empresa un sistema que se puede medir. Cada semana termina con algo<br />concreto funcionando en tu negocio.</p>
+  <div class="stats">
+    {stats.map(([n, suf, t]) => <div class="stat cristal"><span class="tit"><span data-cuenta={n}>{n}</span>{suf}</span><span>{t}</span></div>)}
+  </div>
+  <div style="text-align:center"><a class="btn btn-pri btn-brillo" href="/diagnostico" style="margin-top:34px"><span>Agenda tu diagnóstico</span> <i set:html={flecha} /></a></div>
+</section>
+
+<section class="cf" style="padding:90px 0 0">
+  <Cristales class="fondo" vb="0 0 1944 700" c="1890,300,150;60,620,150" />
+  <div class="eti">La transformación</div>
+  <h2 class="tit" style="font-size:46px;margin-top:12px">De dueño que <b>hace todo</b>… <span style="color:var(--fprof)">a empresario que <span class="k">dirige.</span></span></h2>
+  <div class="orb">
+    <div class="orb-stage">
+      <div class="orb-sys">
+        {orbitas.map((o, k) => (
+          <div class="orb-ring" style={`--d:${o.d}%;--t:${o.t}s;--dir:${o.dir};--dl:${o.dl}s`}>
+            <svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+              <defs><linearGradient id={`og${k}`} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1E9BD7"/><stop offset=".55" stop-color="#D85DB2"/><stop offset="1" stop-color="#A43593"/></linearGradient></defs>
+              <circle cx="50" cy="50" r="49.6" class={o.punteada ? "pun" : "sol"} stroke={o.punteada ? `url(#og${k})` : undefined} />
+            </svg>
+            {o.pts.map(([i, ang]) => (<span class="orb-pt" data-i={i} style={pos(ang)} aria-hidden="true"><i class="h1"></i><i class="h2"></i></span>))}
+          </div>
+        ))}
+        <div class="orb-disc"><span>empresario que</span><b>DIRIGE</b></div>
+      </div>
+      {cartas.map((c, i) => (
+        <article class={`orb-card c${i + 1}`} data-i={i}>
+          <span class="tag">{c.tag}</span><span class="n">{c.n}</span>
+          <s>{c.viejo}</s>
+          <strong>{c.nuevo}</strong>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section class="cf" style="padding:90px 0 0">
+  <Cristales class="fondo" vb="0 0 1944 900" c="1860,150,210;70,820,170" />
+  <div class="eti">La ruta</div>
+  <h2 class="tit" style="font-size:46px;margin-top:12px">12 semanas, <b>4 etapas,</b> un <span class="k">sistema.</span></h2>
+  <div class="escalera">
+    <svg class="esc-svg" aria-hidden="true" focusable="false">
+      <polyline class="esc-ln" fill="none" />
+      <g class="esc-pts"></g>
+      <g class="esc-head"><path d="M-16 -9 L2 0 L-16 9 L-11 0 Z" /></g>
+    </svg>
+    <article class="col col-0"><span class="et2" style="color:var(--fprof)">Módulo 0</span><p>Tu punto de partida: números base y objetivo de 90 días.</p></article>
+    {etapas.map((e) => (
+      <article class="col" style={`background:${e.bg};--h:${e.h}px`}>
+        <span class="et2">{e.sem}</span>
+        <h3 class="tit k" style="font-size:34px">{e.n}</h3>
+        <p class="q">{e.q}</p>
+        <ul>{e.l.map((x) => <li>{x}</li>)}</ul>
+        {e.esfera && <div class="mini" aria-hidden="true"><Esfera id="esfera-dirige" /></div>}
+      </article>
+    ))}
+  </div>
+</section>
+
+<section class="creemos prom-sec">
+  <div class="eti2">La promesa</div>
+  <h2 class="tit" style="font-size:46px;margin-top:10px">Prometemos lo que se puede <span class="k">comprobar.</span></h2>
+  <div class="proms">
+    <article class="prom cree">
+      <h3 class="k" style="font-family:var(--font-display);font-size:16px;letter-spacing:.06em;margin:0">Lo que sí prometemos</h3>
+      <p class="grande">Un <b>sistema instalado y medido</b> en tu empresa. No una cifra de facturación.</p>
+      <p>Al terminar las 12 semanas, cada pieza existe en tu negocio y la puedes ver.</p>
+    </article>
+    <article class="prom cree">
+      <h3 class="k" style="font-family:var(--font-display);font-size:16px;letter-spacing:.06em;margin:0">Garantía de implementación</h3>
+      <p>Si haces tus acciones y mides tus números durante las 12 semanas, instalas tu sistema. Tú implementas; nosotros te acompañamos en cada paso.</p>
+    </article>
+  </div>
+  <div class="chips-p">{nos.map(([a, b]) => <span><b>{a}</b> {b}</span>)}</div>
+</section>
+
+<div style="margin-top:90px"></div>
+<Recurso texto="El primer paso: descubre dónde se atora tu negocio y si el programa es para ti." />
+<script is:inline>
+  // Cifras: cuentan de 0 al valor cuando su tarjeta entra en pantalla.
+  (function () {
+    var els = document.querySelectorAll(".stat [data-cuenta]");
+    if (!els.length || matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+    els.forEach(function (el) {
+      var fin = parseFloat(el.dataset.cuenta), dec = (el.dataset.cuenta.split(".")[1] || "").length;
+      el.style.display = "inline-block"; el.style.fontVariantNumeric = "tabular-nums";
+      el.style.minWidth = el.getBoundingClientRect().width + "px"; el.style.textAlign = "right";
+      el.textContent = (0).toFixed(dec);
+      var io = new IntersectionObserver(function (es) {
+        if (!es[0].isIntersecting) return;
+        io.disconnect();
+        setTimeout(function () {
+          var t0 = performance.now(), dur = 1100;
+          (function paso(t) {
+            var k = Math.min(1, (t - t0) / dur);
+            el.textContent = (fin * (1 - Math.pow(1 - k, 3))).toFixed(dec);
+            if (k < 1) requestAnimationFrame(paso);
+          })(t0);
+        }, 350);
+      }, { threshold: 0.6 });
+      io.observe(el);
+    });
+  })();
+</script>
+<script is:inline>
+  // Diagrama orbital: los puntos negros se rompen con el scroll y liberan su tarjeta.
+  (function () {
+    var stage = document.querySelector(".orb-stage"), wrap = document.querySelector(".orb");
+    if (!stage || !wrap) return;
+    var sys = stage.querySelector(".orb-sys");
+    var pts = [].slice.call(stage.querySelectorAll(".orb-pt")), cards = [].slice.call(stage.querySelectorAll(".orb-card"));
+    function todo() { pts.forEach(function (p) { p.classList.add("roto"); }); cards.forEach(function (c) { c.classList.add("libre"); }); sys.classList.add("completo"); }
+    if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches || matchMedia("(max-width: 1100px)").matches) { todo(); return; }
+    var th = [0.24, 0.4, 0.56, 0.72, 0.88], visible = false, raf = 0;
+    function frame() {
+      raf = 0;
+      if (!visible) return;
+      var sr = stage.getBoundingClientRect(), wr = wrap.getBoundingClientRect();
+      var p = Math.max(0, Math.min(1, (parseFloat(getComputedStyle(stage).top) - wr.top) / (wr.height - sr.height)));
+      pts.forEach(function (pt, k) {
+        var i = +pt.dataset.i, on = p >= th[i], c = cards[i];
+        if (c && !c.classList.contains("libre")) {
+          var d = pt.getBoundingClientRect();
+          c.style.setProperty("--dx", (d.left + d.width / 2 - sr.left - (c.offsetLeft + c.offsetWidth / 2)).toFixed(1) + "px");
+          c.style.setProperty("--dy", (d.top + d.height / 2 - sr.top - (c.offsetTop + c.offsetHeight / 2)).toFixed(1) + "px");
+        }
+        if (pt.classList.contains("roto") !== on) pt.classList.toggle("roto", on);
+        if (c && c.classList.contains("libre") !== on) c.classList.toggle("libre", on);
+      });
+      sys.classList.toggle("completo", p >= th[4]);
+      raf = requestAnimationFrame(frame);
+    }
+    new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible && !raf) raf = requestAnimationFrame(frame); }, { rootMargin: "80px" }).observe(wrap);
+  })();
+</script>
+<script is:inline>
+  // La ruta: las barras se levantan con el scroll, una flecha toca la cúspide de cada una y la última brilla al terminar.
+  (function () {
+    var esc = document.querySelector(".escalera");
+    if (!esc) return;
+    var cols = [].slice.call(esc.querySelectorAll(".col"));
+    var svg = esc.querySelector(".esc-svg"), ln = svg.querySelector(".esc-ln"), pts = svg.querySelector(".esc-pts"), head = svg.querySelector(".esc-head");
+    if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches || matchMedia("(max-width: 1100px)").matches) { svg.style.display = "none"; return; }
+    esc.classList.add("anima");
+    var NS = "http://www.w3.org/2000/svg", dots = cols.map(function () { var c = document.createElementNS(NS, "circle"); c.setAttribute("r", "6"); pts.appendChild(c); return c; });
+    var visible = false, raf = 0, lastOn = false;
+    function ease(t) { return 1 - Math.pow(1 - t, 3); }
+    function clamp(v) { return Math.max(0, Math.min(1, v)); }
+    function frame() {
+      raf = 0;
+      if (!visible) return;
+      var r = esc.getBoundingClientRect();
+      var p = clamp((innerHeight * 0.92 - r.top) / (r.height + innerHeight * 0.1));
+      var n = cols.length - 1, seg = 0.8 / n, g = [1];
+      for (var i = 1; i < cols.length; i++) g.push(ease(clamp((p - 0.05 - (i - 1) * seg) / seg)));
+      var P = [], prev = null;
+      cols.forEach(function (c, i) {
+        c.style.setProperty("--g", g[i].toFixed(3));
+        var cx = c.offsetLeft + c.offsetWidth / 2, bottom = c.offsetTop + c.offsetHeight;
+        if (i > 0 && g[i] <= 0) return;
+        var x = cx, y = bottom - c.offsetHeight * g[i];
+        if (i > 0) { var s = ease(clamp(g[i] / 0.35)); x = prev.x + (cx - prev.x) * s; y = Math.min(y, prev.y); }
+        prev = { x: x, y: y }; P.push(prev);
+      });
+      ln.setAttribute("points", P.map(function (q) { return q.x.toFixed(1) + "," + q.y.toFixed(1); }).join(" "));
+      dots.forEach(function (d, i) { if (P[i]) { d.setAttribute("cx", P[i].x.toFixed(1)); d.setAttribute("cy", P[i].y.toFixed(1)); d.style.opacity = 1; } else d.style.opacity = 0; });
+      var a = P[P.length - 1], b = P[P.length - 2] || { x: a.x - 1, y: a.y };
+      head.setAttribute("transform", "translate(" + a.x.toFixed(1) + "," + a.y.toFixed(1) + ") rotate(" + (Math.atan2(a.y - b.y, a.x - b.x) * 180 / Math.PI).toFixed(1) + ")");
+      var last = cols[cols.length - 1], on = g[g.length - 1] >= 0.999;
+      if (on && !lastOn) { last.classList.remove("brilla"); void last.offsetWidth; last.classList.add("brilla"); }
+      if (!on) last.classList.remove("brilla");
+      lastOn = on;
+      raf = requestAnimationFrame(frame);
+    }
+    new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible && !raf) raf = requestAnimationFrame(frame); }, { rootMargin: "120px" }).observe(esc);
+  })();
+</script>
+</HomeLayout>
